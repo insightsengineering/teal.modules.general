@@ -73,6 +73,7 @@ mod1 <- tm_g_association(
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
+      selected = "BMRKR1",
       multiple = TRUE,
       fixed = FALSE
     )
