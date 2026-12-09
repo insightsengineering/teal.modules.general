@@ -41,9 +41,11 @@ See below for details.}
     \item{\code{digits}}{(\code{\link[gtsummary:syntax]{formula-list-selector}})\cr
 Specifies how summary statistics are rounded. Values may be either integer(s)
 or function(s). If not specified, default formatting is assigned
-via \code{assign_summary_digits()}. See below for details.}
+via \code{assign_summary_digits()}; percentages are formatted with
+\code{label_style_percent()} by default. See the 'digits argument' section of
+\code{\link[gtsummary:tbl_summary]{tbl_summary()}} for details.}
     \item{\code{type}}{(\code{\link[gtsummary:syntax]{formula-list-selector}})\cr
-Specifies the summary type. Accepted value are
+Specifies the summary type. Accepted values are
 \code{c("continuous", "continuous2", "categorical", "dichotomous")}.
 If not specified, default type is assigned via
 \code{assign_summary_type()}. See below for details.}
@@ -53,7 +55,12 @@ The gtsummary type selectors, e.g. \code{all_dichotomous()}, cannot be used
 with this argument. Default is \code{NULL}. See below for details.}
     \item{\code{missing,missing_text,missing_stat}}{Arguments dictating how and if missing values are presented:
 \itemize{
-\item \code{missing}: must be one of \code{c("ifany", "no", "always")}.
+\item \code{missing}: specifies whether to include a row of missing/\code{NA} counts.
+Provide a (\code{\link[gtsummary:syntax]{formula-list-selector}}) where each variable is
+assigned one of \code{c("ifany", "no", "always")} (e.g.
+\code{missing = list(age ~ "always", grade ~ "no")} or
+\code{missing = everything() ~ "no"}). The default is \code{everything() ~ "ifany"},
+which adds a missing row only for variables that have missing values.
 \item \code{missing_text}: string indicating text shown on missing row. Default is \code{"Unknown"}.
 \item \code{missing_stat}: statistic to show on missing row. Default is \code{"{N_miss}"}.
 Possible values are \code{N_miss}, \code{N_obs}, \code{N_nonmiss}, \code{p_miss}, \code{p_nonmiss}.
@@ -136,7 +143,12 @@ For continuous variables, \strong{any univariate function may be used}.
 The most commonly used functions are \code{{median}}, \code{{mean}}, \code{{sd}}, \code{{min}},
 and \code{{max}}.
 Additionally, \verb{{p##}} is available for percentiles, where \verb{##} is an integer from 0 to 100.
-For example, \code{p25: quantile(probs=0.25, type=2)}.
+Percentiles are calculated with \verb{stats::quantile(x, probs = ##/100, type = 2)},
+e.g. \code{{p25}} is \code{quantile(x, probs = 0.25, type = 2)}.
+The type 2 definition is the inverse of the empirical distribution function
+with averaging at discontinuities (the default definition in SAS).
+See the \href{https://www.danieldsjoberg.com/gtsummary/articles/gallery.html#quantiles}{FAQ}
+for details and how to use another definition.
 
 When the summary type is \code{"continuous2"}, pass a vector of statistics.
 Each element of the vector will result in a separate row in the summary table.
@@ -157,7 +169,7 @@ display.
 \section{digits argument}{
 
 
-The digits argument specifies the the number of digits (or formatting function)
+The digits argument specifies the number of digits (or formatting function)
 statistics are rounded to.
 
 The values passed can either be a single integer, a vector of integers, a
@@ -167,8 +179,22 @@ For example, if the statistic is \code{"{mean} ({sd})"}, it is equivalent to
 pass \code{1}, \code{c(1, 1)}, \code{label_style_number(digits=1)}, and
 \code{list(label_style_number(digits=1), label_style_number(digits=1))}.
 
+Percentages are formatted with \code{label_style_percent()} by default.
+When an integer is passed for a percentage, the percentage is formatted with
+\verb{label_style_number(digits = <integer>, scale = 100)}.
+
 Named lists are also accepted to change the default formatting for a single
-statistic, e.g. \code{list(sd = label_style_number(digits=1))}.
+statistic, e.g. \code{list(sd = label_style_number(digits=1))}. The names may be
+any statistic shown in the table, including the statistics on the missing row,
+e.g. \code{list(p_miss = 2)}.
+
+Named and unnamed values may be combined: the unnamed values are first assigned
+to the statistics in the order they appear (recycling as needed), and the named
+values then update the formatting of the named statistics.
+For example, with \code{statistic = age ~ "{median} ({p25}, {p75})"} and
+\code{missing_stat = "{N_miss} ({p_miss}\%)"}, passing \code{digits = age ~ list(2, p_miss = 2)}
+rounds the median and IQR to two decimal places and the percent missing to two
+decimal places.
 
 }
 
