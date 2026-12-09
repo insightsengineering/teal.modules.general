@@ -64,7 +64,7 @@ combinations of data sets.
 mod1 <- tm_g_scatterplotmatrix(
   label = "Single wide dataset",
   variables = picks(
-    datasets("ADSL", "ADSL"),
+    datasets("ADSL"),
     variables(
       selected = c("AGE", "RACE", "SEX", "BMRKR1", "BMRKR2"),
       multiple = TRUE
@@ -76,7 +76,7 @@ mod1 <- tm_g_scatterplotmatrix(
 mod2 <- tm_g_scatterplotmatrix(
   "One long dataset",
   variables = picks(
-    datasets("ADTTE", "ADTTE"),
+    datasets("ADTTE"),
     variables(
       c("AVAL", "BMRKR1", "BMRKR2"),
       c("AVAL", "BMRKR1", "BMRKR2"),
@@ -90,14 +90,14 @@ mod3 <- tm_g_scatterplotmatrix(
   label = "Two long datasets",
   variables = list(
     picks(
-      datasets("ADRS", "ADRS"),
+      datasets("ADRS"),
       variables(
         selected = c("AVAL", "AVALC"),
         multiple = TRUE
       )
     ),
     picks(
-      datasets("ADTTE", "ADTTE"),
+      datasets("ADTTE"),
       variables(
         selected = c("AVAL", "CNSR"),
         multiple = TRUE

@@ -188,8 +188,7 @@ app <- init(
       label = "Regression",
       response = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL",
-          selected = "ADSL"
+          choices = "ADSL"
         ),
         teal.picks::variables(
           choices = tidyselect::everything(),
@@ -200,8 +199,7 @@ app <- init(
       ),
       regressor = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL",
-          selected = "ADSL"
+          choices = "ADSL"
         ),
         teal.picks::variables(
           choices = c("AGE", "SEX", "RACE"),
@@ -285,8 +283,7 @@ app <- init(
     tm_g_association(
       ref = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL",
-          selected = "ADSL"
+          choices = "ADSL"
         ),
         teal.picks::variables(
           choices = c("SEX", "RACE", "COUNTRY", "ARM", "STRATA1", "STRATA2", "ITTFL", "BMRKR2"),
@@ -294,8 +291,7 @@ app <- init(
       ),
       vars = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL",
-          selected = "ADSL"
+          choices = "ADSL"
         ),
         teal.picks::variables(
           choices = c("SEX", "RACE", "COUNTRY", "ARM", "STRATA1", "STRATA2", "ITTFL", "BMRKR2"),
@@ -377,8 +373,7 @@ app <- init(
     tm_g_distribution(
       dist_var = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL",
-          selected = "ADSL"
+          choices = "ADSL"
         ),
         teal.picks::variables(
           choices = c("AGE", "BMRKR1"),
@@ -389,8 +384,7 @@ app <- init(
       ),
       strata_var = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL",
-          selected = "ADSL"
+          choices = "ADSL"
         ),
         teal.picks::variables(
           choices = vars,
@@ -400,8 +394,7 @@ app <- init(
       ),
       group_var = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL",
-          selected = "ADSL"
+          choices = "ADSL"
         ),
         teal.picks::variables(
           choices = vars,
@@ -476,8 +469,7 @@ app <- init(
       variables = list(
         teal.picks::picks(
           teal.picks::datasets(
-            choices = "ADSL",
-            selected = "ADSL"
+            choices = "ADSL"
           ),
           teal.picks::variables(
             choices = tidyselect::everything(),
@@ -487,8 +479,7 @@ app <- init(
         ),
         teal.picks::picks(
           teal.picks::datasets(
-            choices = "ADRS",
-            selected = "ADRS"
+            choices = "ADRS"
           ),
           teal.picks::variables(
             choices = c("PARAMCD", "PARAM", "AVISIT"),

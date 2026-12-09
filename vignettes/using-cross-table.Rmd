@@ -60,8 +60,7 @@ mod1 <- tm_t_crosstable(
   label = "Single wide dataset",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -73,8 +72,7 @@ mod1 <- tm_t_crosstable(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -90,8 +88,7 @@ mod2 <- tm_t_crosstable(
   label = "Same long datasets (different subsets)",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM"),
@@ -103,8 +100,7 @@ mod2 <- tm_t_crosstable(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM"),

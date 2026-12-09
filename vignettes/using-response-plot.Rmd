@@ -64,8 +64,7 @@ mod1 <- tm_g_response(
   label = "Single wide dataset",
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR2", "ITTFL", "BEP01FL"),
@@ -75,8 +74,7 @@ mod1 <- tm_g_response(
   ),
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "COUNTRY", "ARMCD", "STRATA1"),
@@ -91,8 +89,7 @@ mod2 <- tm_g_response(
   label = "Two wide datasets",
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR2", "ITTFL", "BEP01FL"),
@@ -102,8 +99,7 @@ mod2 <- tm_g_response(
   ),
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -117,8 +113,7 @@ mod3 <- tm_g_response(
   label = "Multiple long datasets",
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),
@@ -129,8 +124,7 @@ mod3 <- tm_g_response(
   ),
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),
@@ -141,8 +135,7 @@ mod3 <- tm_g_response(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -152,8 +145,7 @@ mod3 <- tm_g_response(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "COUNTRY"),
@@ -167,8 +159,7 @@ mod4 <- tm_g_response(
   label = "Wide and long dataset",
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),
@@ -179,8 +170,7 @@ mod4 <- tm_g_response(
   ),
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("ARMCD", "BMRKR1", "BMRKR2", "BEP01FL"),
@@ -195,8 +185,7 @@ mod5 <- tm_g_response(
   label = "Same long datasets (same subsets)",
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("BMRKR2", "AVALC", "BEP01FL"),
@@ -206,8 +195,7 @@ mod5 <- tm_g_response(
   ),
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("AVALC", "AGE", "SEX", "ARMCD", "STRATA1"),
@@ -217,8 +205,7 @@ mod5 <- tm_g_response(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -228,8 +215,7 @@ mod5 <- tm_g_response(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -244,8 +230,7 @@ mod6 <- tm_g_response(
   label = "Same long datasets (different subsets)",
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = "PARAMCD",
@@ -257,8 +242,7 @@ mod6 <- tm_g_response(
   ),
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = "PARAMCD",
@@ -270,8 +254,7 @@ mod6 <- tm_g_response(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),
@@ -282,8 +265,7 @@ mod6 <- tm_g_response(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),

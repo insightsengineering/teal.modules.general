@@ -68,8 +68,7 @@ mod1 <- tm_g_scatterplot(
   label = "Single wide dataset",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "BMRKR1", "BMRKR2"),
@@ -80,8 +79,7 @@ mod1 <- tm_g_scatterplot(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "BMRKR1", "BMRKR2"),
@@ -92,8 +90,7 @@ mod1 <- tm_g_scatterplot(
   ),
   color_by = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("RACE", "SEX"),
@@ -108,8 +105,7 @@ mod2 <- tm_g_scatterplot(
   label = "Two wide datasets",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR1", "BMRKR2"),
@@ -120,8 +116,7 @@ mod2 <- tm_g_scatterplot(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "SEX"),
@@ -132,8 +127,7 @@ mod2 <- tm_g_scatterplot(
   ),
   color_by = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("COUNTRY", "AGE", "RACE"),
@@ -149,8 +143,7 @@ mod3 <- tm_g_scatterplot(
   label = "Different long datasets",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -160,8 +153,7 @@ mod3 <- tm_g_scatterplot(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADTTE",
-      selected = "ADTTE"
+      choices = "ADTTE"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -172,8 +164,7 @@ mod3 <- tm_g_scatterplot(
   ),
   color_by = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "SEX"),
@@ -189,8 +180,7 @@ mod4 <- tm_g_scatterplot(
   label = "Wide and long datasets",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "AGE", "BMRKR1", "COUNTRY"),
@@ -200,8 +190,7 @@ mod4 <- tm_g_scatterplot(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("AVISIT", "PARAMCD", "PARAM"),
@@ -211,8 +200,7 @@ mod4 <- tm_g_scatterplot(
   ),
   color_by = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "AGE", "RACE", "COUNTRY"),
@@ -229,8 +217,7 @@ mod5 <- tm_g_scatterplot(
   label = "Same long datasets (same subsets)",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("AVAL", "BMRKR1", "BMRKR2"),
@@ -240,8 +227,7 @@ mod5 <- tm_g_scatterplot(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("AVAL", "BMRKR1", "BMRKR2"),
@@ -252,8 +238,7 @@ mod5 <- tm_g_scatterplot(
   ),
   color_by = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("AGE", "SEX", "RACE"),
@@ -268,8 +253,7 @@ mod6 <- tm_g_scatterplot(
   label = "Same long datasets (different subsets)",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM", "AVISIT"),
@@ -280,8 +264,7 @@ mod6 <- tm_g_scatterplot(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM", "AVISIT"),
@@ -292,8 +275,7 @@ mod6 <- tm_g_scatterplot(
   ),
   color_by = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("RACE", "SEX"),

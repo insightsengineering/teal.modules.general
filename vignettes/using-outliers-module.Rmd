@@ -56,8 +56,7 @@ mod1 <- tm_outliers(
   label = "Single wide dataset",
   outlier_var = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "BMRKR1"),
@@ -67,8 +66,7 @@ mod1 <- tm_outliers(
   ),
   categorical_var = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor))),
@@ -97,8 +95,7 @@ mod2 <- tm_outliers(
   categorical_var =
     teal.picks::picks(
       teal.picks::datasets(
-        choices = "ADSL",
-        selected = "ADSL"
+        choices = "ADSL"
       ),
       teal.picks::variables(
         choices = names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor))),

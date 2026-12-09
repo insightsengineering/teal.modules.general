@@ -65,8 +65,7 @@ mod1 <- tm_g_bivariate(
   label = "Single wide dataset",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -75,8 +74,7 @@ mod1 <- tm_g_bivariate(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -86,8 +84,7 @@ mod1 <- tm_g_bivariate(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -97,8 +94,7 @@ mod1 <- tm_g_bivariate(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -112,8 +108,7 @@ mod2 <- tm_g_bivariate(
   label = "Two wide datasets",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR1", "AGE", "SEX", "STRATA1", "RACE"),
@@ -122,8 +117,7 @@ mod2 <- tm_g_bivariate(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("COUNTRY", "AGE", "RACE"),
@@ -133,8 +127,7 @@ mod2 <- tm_g_bivariate(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -144,8 +137,7 @@ mod2 <- tm_g_bivariate(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
@@ -160,8 +152,7 @@ mod3 <- tm_g_bivariate(
   label = "Multiple different long datasets",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),
@@ -172,8 +163,7 @@ mod3 <- tm_g_bivariate(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADTTE",
-      selected = "ADTTE"
+      choices = "ADTTE"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),
@@ -184,8 +174,7 @@ mod3 <- tm_g_bivariate(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),
@@ -196,8 +185,7 @@ mod3 <- tm_g_bivariate(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE"),
@@ -208,8 +196,7 @@ mod3 <- tm_g_bivariate(
   color_settings = TRUE,
   color = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "COUNTRY"),
@@ -219,8 +206,7 @@ mod3 <- tm_g_bivariate(
   ),
   fill = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "COUNTRY"),
@@ -230,8 +216,7 @@ mod3 <- tm_g_bivariate(
   ),
   size = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "BMRKR1"),
@@ -248,8 +233,7 @@ mod4 <- tm_g_bivariate(
   label = "Wide and long datasets",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "AVISIT"),
@@ -260,8 +244,7 @@ mod4 <- tm_g_bivariate(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR1", "SEX", "AGE", "RACE", "COUNTRY"),
@@ -271,8 +254,7 @@ mod4 <- tm_g_bivariate(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "ARMCD", "PARAMCD"),
@@ -281,8 +263,7 @@ mod4 <- tm_g_bivariate(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "ARMCD", "PARAMCD", "AVISIT"),
@@ -297,8 +278,7 @@ mod5 <- tm_g_bivariate(
   label = "Wide and multiple long datasets",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM", "AVISIT"),
@@ -309,8 +289,7 @@ mod5 <- tm_g_bivariate(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR1", "SEX", "AGE", "RACE", "COUNTRY"),
@@ -320,8 +299,7 @@ mod5 <- tm_g_bivariate(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM", "AVISIT"),
@@ -332,8 +310,7 @@ mod5 <- tm_g_bivariate(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "AGE", "RACE", "COUNTRY"),
@@ -344,8 +321,7 @@ mod5 <- tm_g_bivariate(
   color_settings = TRUE,
   color = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "COUNTRY"),
@@ -355,8 +331,7 @@ mod5 <- tm_g_bivariate(
   ),
   fill = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "COUNTRY"),
@@ -366,8 +341,7 @@ mod5 <- tm_g_bivariate(
   ),
   size = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "BMRKR1"),
@@ -385,8 +359,7 @@ mod6 <- tm_g_bivariate(
   label = "Same long datasets (same subset)",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("AVALC", "AVAL"),
@@ -396,8 +369,7 @@ mod6 <- tm_g_bivariate(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "COUNTRY", "ARMCD", "BMRKR1", "BMRKR2"),
@@ -407,8 +379,7 @@ mod6 <- tm_g_bivariate(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("AVISIT", "PARAMCD"),
@@ -417,8 +388,7 @@ mod6 <- tm_g_bivariate(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS",
-      selected = "ADRS"
+      choices = "ADRS"
     ),
     teal.picks::variables(
       choices = c("AVISIT", "PARAMCD"),
@@ -432,8 +402,7 @@ mod7 <- tm_g_bivariate(
   label = "Same datasets (different subsets)",
   x = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM", "AVISIT"),
@@ -444,8 +413,7 @@ mod7 <- tm_g_bivariate(
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM", "AVISIT"),
@@ -456,8 +424,7 @@ mod7 <- tm_g_bivariate(
   ),
   row_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("RACE", "SEX", "ARMCD", "ACTARMCD"),
@@ -467,8 +434,7 @@ mod7 <- tm_g_bivariate(
   ),
   col_facet = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB",
-      selected = "ADLB"
+      choices = "ADLB"
     ),
     teal.picks::variables(
       choices = c("RACE", "SEX", "ARMCD", "ACTARMCD"),
@@ -479,8 +445,7 @@ mod7 <- tm_g_bivariate(
   color_settings = TRUE,
   color = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "COUNTRY"),
@@ -490,8 +455,7 @@ mod7 <- tm_g_bivariate(
   ),
   fill = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "RACE", "COUNTRY"),
@@ -501,8 +465,7 @@ mod7 <- tm_g_bivariate(
   ),
   size = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL",
-      selected = "ADSL"
+      choices = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "BMRKR1"),
