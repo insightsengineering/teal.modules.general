@@ -62,22 +62,24 @@ combinations of data sets.
 # configuration for the single wide dataset
 mod1 <- tm_g_response(
   label = "Single wide dataset",
-  response = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]], c("BMRKR2", "ITTFL", "BEP01FL")),
-      selected = "BMRKR2",
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("BMRKR2", "ITTFL", "BEP01FL"),
       multiple = FALSE,
       fixed = FALSE
     )
   ),
-  x = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]], c("SEX", "RACE", "COUNTRY", "ARMCD", "STRATA1")),
-      selected = "ARMCD",
+  x = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("SEX", "RACE", "COUNTRY", "ARMCD", "STRATA1"),
       multiple = FALSE,
       fixed = FALSE
     )
@@ -87,21 +89,24 @@ mod1 <- tm_g_response(
 # configuration for the two wide datasets
 mod2 <- tm_g_response(
   label = "Two wide datasets",
-  response = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]], c("BMRKR2", "ITTFL", "BEP01FL")),
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("BMRKR2", "ITTFL", "BEP01FL"),
       selected = "BMRKR2",
       multiple = FALSE
     )
   ),
-  x = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = c("SEX", "COUNTRY", "RACE", "STRATA1", "ARMCD"),
-      selected = "ARMCD",
+  x = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = tidyselect::everything(),
       multiple = FALSE
     )
   )
@@ -110,71 +115,48 @@ mod2 <- tm_g_response(
 # configuration for the multiple long datasets
 mod3 <- tm_g_response(
   label = "Multiple long datasets",
-  response = data_extract_spec(
-    dataname = "ADLB",
-    filter = list(
-      filter_spec(
-        label = "Select parameter:",
-        vars = "PARAMCD",
-        choices = levels(data[["ADLB"]]$PARAMCD),
-        selected = levels(data[["ADLB"]]$PARAMCD)[1],
-        multiple = FALSE
-      ),
-      filter_spec(
-        label = "Select visit:",
-        vars = "AVISIT",
-        choices = levels(data[["ADLB"]]$AVISIT),
-        selected = levels(data[["ADLB"]]$AVISIT)[1],
-        multiple = FALSE
-      )
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
     ),
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADLB"]], c("BMRKR2", "ITTFL", "BEP01FL")),
-      selected = "BMRKR2",
-      multiple = FALSE
-    )
-  ),
-  x = data_extract_spec(
-    dataname = "ADRS",
-    filter = list(
-      filter_spec(
-        label = "Select parameter:",
-        vars = "PARAMCD",
-        choices = levels(data[["ADRS"]]$PARAMCD),
-        selected = levels(data[["ADRS"]]$PARAMCD)[3],
-        multiple = FALSE
-      ),
-      filter_spec(
-        label = "Select visit:",
-        vars = "AVISIT",
-        choices = levels(data[["ADRS"]]$AVISIT),
-        selected = levels(data[["ADRS"]]$AVISIT)[3],
-        multiple = FALSE
-      )
-    ),
-    select = select_spec(
-      choices = c("AVALC", "ITTFL", "BEP01FL"),
-      selected = "AVALC",
+    teal.picks::variables(
+      choices = c("PARAMCD", "AVISIT"),
       multiple = FALSE,
-      fixed = TRUE
-    )
+      fixed = FALSE
+    ),
+    teal.picks::values()
   ),
-  row_facet = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = "SEX",
+  x = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADRS",
+      selected = "ADRS"
+    ),
+    teal.picks::variables(
+      choices = c("PARAMCD", "AVISIT"),
+      multiple = FALSE,
+      fixed = FALSE
+    ),
+    teal.picks::values()
+  ),
+  row_facet = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = tidyselect::everything(),
       selected = NULL,
       multiple = FALSE
     )
   ),
-  col_facet = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]], c("SEX", "COUNTRY")),
-      selected = NULL,
+  col_facet = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("SEX", "COUNTRY"),
       multiple = FALSE
     )
   )
@@ -183,37 +165,25 @@ mod3 <- tm_g_response(
 # configuration for the wide and long dataset
 mod4 <- tm_g_response(
   label = "Wide and long dataset",
-  response = data_extract_spec(
-    dataname = "ADLB",
-    filter = list(
-      filter_spec(
-        vars = "PARAMCD",
-        choices = levels(data[["ADLB"]]$PARAMCD),
-        selected = levels(data[["ADLB"]]$PARAMCD)[2],
-        multiple = TRUE,
-        label = "Select measurement:"
-      ),
-      filter_spec(
-        vars = "AVISIT",
-        choices = levels(data[["ADLB"]]$AVISIT),
-        selected = levels(data[["ADLB"]]$AVISIT)[2],
-        multiple = TRUE,
-        label = "Select visit:"
-      )
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
     ),
-    select = select_spec(
-      choices = variable_choices(data[["ADLB"]], c("BMRKR2", "ITTFL", "BEP01FL")),
-      selected = "BMRKR2",
+    teal.picks::variables(
+      choices = c("PARAMCD", "AVISIT"),
       multiple = FALSE,
-      fixed = FALSE,
-      label = "Select variable:"
-    )
+      fixed = FALSE
+    ),
+    teal.picks::values()
   ),
-  x = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      choices = variable_choices(data[["ADSL"]], c("ARMCD", "BMRKR1", "BMRKR2", "BEP01FL")),
-      selected = "BMRKR2",
+  x = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("ARMCD", "BMRKR1", "BMRKR2", "BEP01FL"),
       multiple = FALSE,
       fixed = FALSE
     )
@@ -223,44 +193,48 @@ mod4 <- tm_g_response(
 # configuration for the same long datasets (same subsets)
 mod5 <- tm_g_response(
   label = "Same long datasets (same subsets)",
-  response = data_extract_spec(
-    dataname = "ADRS",
-    select = select_spec(
-      choices = variable_choices(data[["ADRS"]], c("BMRKR2", "AVALC", "BEP01FL")),
-      selected = "AVALC",
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADRS",
+      selected = "ADRS"
+    ),
+    teal.picks::variables(
+      choices = c("BMRKR2", "AVALC", "BEP01FL"),
       multiple = FALSE,
-      fixed = TRUE,
-      label = "Select variable:"
+      fixed = TRUE
     )
   ),
-  x = data_extract_spec(
-    dataname = "ADRS",
-    select = select_spec(
-      choices = variable_choices(data[["ADRS"]], c("AVALC", "AGE", "SEX", "ARMCD", "STRATA1")),
-      selected = "ARMCD",
+  x = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADRS",
+      selected = "ADRS"
+    ),
+    teal.picks::variables(
+      choices = c("AVALC", "AGE", "SEX", "ARMCD", "STRATA1"),
       multiple = FALSE,
-      fixed = FALSE,
-      label = "Select variable:"
+      fixed = FALSE
     )
   ),
-  row_facet = data_extract_spec(
-    dataname = "ADRS",
-    select = select_spec(
-      choices = "PARAMCD",
-      selected = "PARAMCD",
+  row_facet = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADRS",
+      selected = "ADRS"
+    ),
+    teal.picks::variables(
+      choices = tidyselect::everything(),
       multiple = FALSE,
-      fixed = FALSE,
-      label = "Select variable:"
+      fixed = FALSE
     )
   ),
-  col_facet = data_extract_spec(
-    dataname = "ADRS",
-    select = select_spec(
-      choices = "AVISIT",
-      selected = "AVISIT",
+  col_facet = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADRS",
+      selected = "ADRS"
+    ),
+    teal.picks::variables(
+      choices = tidyselect::everything(),
       multiple = FALSE,
-      fixed = FALSE,
-      label = "Select variable:"
+      fixed = FALSE
     )
   )
 )
@@ -268,89 +242,55 @@ mod5 <- tm_g_response(
 # configuration for the same long datasets (different subsets)
 mod6 <- tm_g_response(
   label = "Same long datasets (different subsets)",
-  response = data_extract_spec(
-    dataname = "ADLB",
-    filter = filter_spec(
-      vars = "PARAMCD",
-      choices = levels(data[["ADLB"]]$PARAMCD),
-      selected = levels(data[["ADLB"]]$PARAMCD)[2],
-      multiple = FALSE,
-      label = "Select lab:"
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
     ),
-    select = select_spec(
-      choices = "BMRKR2",
-      selected = "BMRKR2",
+    teal.picks::variables(
+      choices = "PARAMCD",
+      selected = "PARAMCD",
       multiple = FALSE,
       fixed = TRUE
-    )
-  ),
-  x = data_extract_spec(
-    dataname = "ADLB",
-    filter = filter_spec(
-      vars = "PARAMCD",
-      choices = levels(data[["ADLB"]]$PARAMCD),
-      selected = levels(data[["ADLB"]]$PARAMCD)[1],
-      multiple = FALSE,
-      label = "Select lab:"
     ),
-    select = select_spec(
-      choices = variable_choices(data[["ADLB"]], c("AVISIT", "PARAMCD", "BEP01FL")),
-      selected = "AVISIT",
+    teal.picks::values()
+  ),
+  x = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
+    ),
+    teal.picks::variables(
+      choices = "PARAMCD",
+      selected = "PARAMCD",
       multiple = FALSE,
       fixed = TRUE
-    )
-  ),
-  row_facet = data_extract_spec(
-    dataname = "ADLB",
-    filter = list(
-      filter_spec(
-        vars = "PARAMCD",
-        choices = levels(data[["ADLB"]]$PARAMCD),
-        selected = levels(data[["ADLB"]]$PARAMCD)[1],
-        multiple = FALSE,
-        label = "Select lab:"
-      ),
-      filter_spec(
-        vars = "AVISIT",
-        choices = levels(data[["ADLB"]]$AVISIT),
-        selected = levels(data[["ADLB"]]$AVISIT)[1],
-        multiple = FALSE,
-        label = "Select visit:"
-      )
     ),
-    select = select_spec(
-      choices = variable_choices(data[["ADLB"]], c("SEX", "RACE", "ARMCD")),
-      selected = NULL,
-      multiple = FALSE,
-      fixed = FALSE,
-      label = "Select Variable"
-    )
+    teal.picks::values()
   ),
-  col_facet = data_extract_spec(
-    dataname = "ADLB",
-    filter = list(
-      filter_spec(
-        vars = "PARAMCD",
-        choices = levels(data[["ADLB"]]$PARAMCD),
-        selected = levels(data[["ADLB"]]$PARAMCD)[1],
-        multiple = FALSE,
-        label = "Select lab:"
-      ),
-      filter_spec(
-        vars = "AVISIT",
-        choices = levels(data[["ADLB"]]$AVISIT),
-        selected = levels(data[["ADLB"]]$AVISIT)[1],
-        multiple = FALSE,
-        label = "Select visit:"
-      )
+  row_facet = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
     ),
-    select = select_spec(
-      choices = variable_choices(data[["ADLB"]], c("SEX", "RACE", "ARMCD")),
-      selected = NULL,
+    teal.picks::variables(
+      choices = c("PARAMCD", "AVISIT"),
       multiple = FALSE,
-      fixed = FALSE,
-      label = "Select variable:"
-    )
+      fixed = TRUE
+    ),
+    teal.picks::values()
+  ),
+  col_facet = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
+    ),
+    teal.picks::variables(
+      choices = c("PARAMCD", "AVISIT"),
+      multiple = FALSE,
+      fixed = TRUE
+    ),
+    teal.picks::values()
   )
 )
 

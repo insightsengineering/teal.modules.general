@@ -63,21 +63,25 @@ combinations of data sets.
 # configuration for the single wide dataset
 mod1 <- tm_a_regression(
   label = "Single wide dataset",
-  response = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]], c("BMRKR1", "BMRKR2")),
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("BMRKR1", "BMRKR2"),
       selected = "BMRKR1",
       multiple = FALSE,
       fixed = FALSE
     )
   ),
-  regressor = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variables:",
-      choices = variable_choices(data[["ADSL"]], c("AGE", "SEX", "RACE")),
+  regressor = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("AGE", "SEX", "RACE"),
       selected = "AGE",
       multiple = TRUE,
       fixed = FALSE
@@ -89,21 +93,25 @@ mod1 <- tm_a_regression(
 mod2 <- tm_a_regression(
   label = "Two wide datasets",
   default_plot_type = 2,
-  response = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]], c("BMRKR1", "BMRKR2")),
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("BMRKR1", "BMRKR2"),
       selected = "BMRKR1",
       multiple = FALSE,
       fixed = FALSE
     )
   ),
-  regressor = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variables:",
-      choices = variable_choices(data[["ADSL"]], c("AGE", "SEX", "RACE")),
+  regressor = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("AGE", "SEX", "RACE"),
       selected = c("AGE", "RACE"),
       multiple = TRUE,
       fixed = FALSE
@@ -115,75 +123,53 @@ mod2 <- tm_a_regression(
 mod3 <- tm_a_regression(
   label = "Same long datasets (same subset)",
   default_plot_type = 2,
-  response = data_extract_spec(
-    dataname = "ADTTE",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADTTE"]], c("AVAL", "CNSR")),
-      selected = "AVAL",
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADTTE",
+      selected = "ADTTE"
+    ),
+    teal.picks::variables(
+      choices = c("PARAMCD", "PARAM"),
       multiple = FALSE,
       fixed = FALSE
     ),
-    filter = filter_spec(
-      label = "Select parameter:",
-      vars = "PARAMCD",
-      choices = value_choices(data[["ADTTE"]], "PARAMCD", "PARAM"),
-      selected = "PFS",
-      multiple = FALSE
-    )
+    teal.picks::values()
   ),
-  regressor = data_extract_spec(
-    dataname = "ADTTE",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADTTE"]], c("AGE", "CNSR", "SEX")),
-      selected = c("AGE", "CNSR", "SEX"),
+  regressor = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADTTE",
+      selected = "ADTTE"
+    ),
+    teal.picks::variables(
+      choices = c("PARAMCD", "PARAM"),
       multiple = TRUE
     ),
-    filter = filter_spec(
-      label = "Select parameter:",
-      vars = "PARAMCD",
-      choices = value_choices(data[["ADTTE"]], "PARAMCD", "PARAM"),
-      selected = "PFS",
-      multiple = FALSE
-    )
+    teal.picks::values()
   )
 )
 
 # configuration for the wide and long datasets
 mod4 <- tm_a_regression(
   label = "Wide and long datasets",
-  response = data_extract_spec(
-    dataname = "ADLB",
-    filter = list(
-      filter_spec(
-        vars = "PARAMCD",
-        choices = value_choices(data[["ADLB"]], "PARAMCD", "PARAM"),
-        selected = levels(data[["ADLB"]]$PARAMCD)[2],
-        multiple = TRUE,
-        label = "Select measurement:"
-      ),
-      filter_spec(
-        vars = "AVISIT",
-        choices = levels(data[["ADLB"]]$AVISIT),
-        selected = levels(data[["ADLB"]]$AVISIT)[2],
-        multiple = TRUE,
-        label = "Select visit:"
-      )
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
     ),
-    select = select_spec(
-      label = "Select variable:",
-      choices = "AVAL",
-      selected = "AVAL",
+    teal.picks::variables(
+      choices = c("PARAMCD", "PARAM", "AVISIT"),
       multiple = FALSE,
       fixed = TRUE
-    )
+    ),
+    teal.picks::values()
   ),
-  regressor = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variables:",
-      choices = variable_choices(data[["ADSL"]], c("BMRKR1", "BMRKR2", "AGE")),
+  regressor = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("BMRKR1", "BMRKR2", "AGE"),
       selected = "AGE",
       multiple = TRUE,
       fixed = FALSE
@@ -195,54 +181,28 @@ mod4 <- tm_a_regression(
 mod5 <- tm_a_regression(
   label = "Same long datasets (different subsets)",
   default_plot_type = 2,
-  response = data_extract_spec(
-    dataname = "ADLB",
-    filter = list(
-      filter_spec(
-        vars = "PARAMCD",
-        choices = value_choices(data[["ADLB"]], "PARAMCD", "PARAM"),
-        selected = levels(data[["ADLB"]]$PARAMCD)[1],
-        multiple = TRUE,
-        label = "Select lab:"
-      ),
-      filter_spec(
-        vars = "AVISIT",
-        choices = levels(data[["ADLB"]]$AVISIT),
-        selected = levels(data[["ADLB"]]$AVISIT)[1],
-        multiple = TRUE,
-        label = "Select visit:"
-      )
+  response = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
     ),
-    select = select_spec(
-      choices = "AVAL",
-      selected = "AVAL",
+    teal.picks::variables(
+      choices = c("PARAMCD", "PARAM", "AVISIT"),
       multiple = FALSE,
       fixed = TRUE
-    )
-  ),
-  regressor = data_extract_spec(
-    dataname = "ADLB",
-    filter = list(
-      filter_spec(
-        vars = "PARAMCD",
-        choices = value_choices(data[["ADLB"]], "PARAMCD", "PARAM"),
-        selected = levels(data[["ADLB"]]$PARAMCD)[1],
-        multiple = FALSE,
-        label = "Select labs:"
-      ),
-      filter_spec(
-        vars = "AVISIT",
-        choices = levels(data[["ADLB"]]$AVISIT),
-        selected = levels(data[["ADLB"]]$AVISIT)[1],
-        multiple = FALSE,
-        label = "Select visit:"
-      )
     ),
-    select = select_spec(
-      choices = variable_choices(data[["ADLB"]], c("AVAL", "AGE", "BMRKR1", "BMRKR2", "SEX", "ARM")),
-      selected = c("AVAL", "BMRKR1"),
+    teal.picks::values()
+  ),
+  regressor = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
+    ),
+    teal.picks::variables(
+      choices = c("PARAMCD", "PARAM", "AVISIT"),
       multiple = TRUE
-    )
+    ),
+    teal.picks::values()
   )
 )
 

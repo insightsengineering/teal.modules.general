@@ -85,7 +85,7 @@
 #'       x = teal.picks::picks(
 #'         datasets("mtcars"),
 #'         teal.picks::variables(
-#'           choices = variable_choices(data[["mtcars"]], c("cyl", "vs", "am", "gear")),
+#'           choices = c("cyl", "vs", "am", "gear"),
 #'           selected = c("cyl", "gear"),
 #'           multiple = TRUE,
 #'           ordered = TRUE,
@@ -96,7 +96,7 @@
 #'       y = teal.picks::picks(
 #'         datasets("mtcars"),
 #'         teal.picks::variables(
-#'           choices = variable_choices(data[["mtcars"]], c("cyl", "vs", "am", "gear")),
+#'           choices = c("cyl", "vs", "am", "gear"),
 #'           selected = "vs",
 #'           multiple = FALSE,
 #'           fixed = FALSE
@@ -130,10 +130,7 @@
 #'       x = teal.picks::picks(
 #'         datasets("ADSL"),
 #'         teal.picks::variables(
-#'           choices = variable_choices(data[["ADSL"]], subset = function(data) {
-#'             idx <- !vapply(data, inherits, logical(1), c("Date", "POSIXct", "POSIXlt"))
-#'             return(names(data)[idx])
-#'           }),
+#'           choices = function(x) !inherits(x, c("Date", "POSIXct", "POSIXlt")),
 #'           selected = "COUNTRY",
 #'           multiple = TRUE,
 #'           ordered = TRUE,
@@ -144,10 +141,7 @@
 #'       y = teal.picks::picks(
 #'         datasets("ADSL"),
 #'         teal.picks::variables(
-#'           choices = variable_choices(data[["ADSL"]], subset = function(data) {
-#'             idx <- vapply(data, is.factor, logical(1))
-#'             return(names(data)[idx])
-#'           }),
+#'           choices = teal.picks::is_categorical(),
 #'           selected = "SEX",
 #'           multiple = FALSE,
 #'           fixed = FALSE

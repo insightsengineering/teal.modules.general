@@ -58,22 +58,26 @@ combinations of data sets.
 # configuration for the single wide dataset
 mod1 <- tm_t_crosstable(
   label = "Single wide dataset",
-  x = data_extract_spec(
-    "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]]),
+  x = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = tidyselect::everything(),
       selected = names(data[["ADSL"]])[5],
       multiple = TRUE,
       fixed = FALSE,
       ordered = TRUE
     )
   ),
-  y = data_extract_spec(
-    "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]]),
+  y = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = tidyselect::everything(),
       selected = names(data[["ADSL"]])[6],
       multiple = FALSE,
       fixed = FALSE
@@ -84,38 +88,30 @@ mod1 <- tm_t_crosstable(
 # configuration for the same long datasets (different subsets)
 mod2 <- tm_t_crosstable(
   label = "Same long datasets (different subsets)",
-  x = data_extract_spec(
-    dataname = "ADLB",
-    filter = filter_spec(
-      vars = "PARAMCD",
-      choices = value_choices(data[["ADLB"]], "PARAMCD", "PARAM"),
-      selected = levels(data[["ADLB"]]$PARAMCD)[1],
-      multiple = FALSE
+  x = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
     ),
-    select = select_spec(
-      choices = variable_choices(data[["ADLB"]]),
-      selected = "AVISIT",
+    teal.picks::variables(
+      choices = c("PARAMCD", "PARAM"),
       multiple = TRUE,
       fixed = FALSE,
-      ordered = TRUE,
-      label = "Select variable:"
-    )
-  ),
-  y = data_extract_spec(
-    dataname = "ADLB",
-    filter = filter_spec(
-      vars = "PARAMCD",
-      choices = value_choices(data[["ADLB"]], "PARAMCD", "PARAM"),
-      selected = levels(data[["ADLB"]]$PARAMCD)[1],
-      multiple = FALSE
+      ordered = TRUE
     ),
-    select = select_spec(
-      choices = variable_choices(data[["ADLB"]]),
-      selected = "LOQFL",
+    teal.picks::values()
+  ),
+  y = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADLB",
+      selected = "ADLB"
+    ),
+    teal.picks::variables(
+      choices = c("PARAMCD", "PARAM"),
       multiple = FALSE,
-      fixed = FALSE,
-      label = "Select variable:"
-    )
+      fixed = FALSE
+    ),
+    teal.picks::values()
   )
 )
 

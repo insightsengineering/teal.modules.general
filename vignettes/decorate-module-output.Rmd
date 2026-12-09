@@ -106,26 +106,20 @@ app <- init(
   modules = modules(
     tm_t_crosstable(
       label = "Cross Table",
-      x = data_extract_spec(
-        dataname = "ADSL",
-        select = select_spec(
-          choices = variable_choices(data[["ADSL"]], subset = function(data) {
-            idx <- !vapply(data, inherits, logical(1), c("Date", "POSIXct", "POSIXlt"))
-            names(data)[idx]
-          }),
-          selected = "COUNTRY",
+      x = teal.picks::picks(
+        teal.picks::datasets("ADSL"),
+        teal.picks::variables(
+          choices = function(x) !inherits(x, c("Date", "POSIXct", "POSIXlt")),
           multiple = TRUE,
-          ordered = TRUE
+          fixed = FALSE
         )
       ),
-      y = data_extract_spec(
-        dataname = "ADSL",
-        select = select_spec(
-          choices = variable_choices(data[["ADSL"]], subset = function(data) {
-            idx <- vapply(data, is.factor, logical(1))
-            names(data)[idx]
-          }),
-          selected = "SEX"
+      y = teal.picks::picks(
+        teal.picks::datasets("ADSL"),
+        teal.picks::variables(
+          choices = teal.picks::is_categorical(),
+          multiple = FALSE,
+          fixed = FALSE
         )
       ),
       decorators = list(
@@ -192,25 +186,28 @@ app <- init(
   modules = modules(
     tm_a_regression(
       label = "Regression",
-      response = data_extract_spec(
-        dataname = "ADSL",
-        select = select_spec(
-          label = "Select variable:",
-          choices = "BMRKR1",
-          selected = "BMRKR1",
+      response = teal.picks::picks(
+        teal.picks::datasets(
+          choices = "ADSL",
+          selected = "ADSL"
+        ),
+        teal.picks::variables(
+          choices = tidyselect::everything(),
           multiple = FALSE,
           fixed = TRUE
-        )
+        ),
+        teal.picks::values()
       ),
-      regressor = data_extract_spec(
-        dataname = "ADSL",
-        select = select_spec(
-          label = "Select variables:",
-          choices = variable_choices(data[["ADSL"]], c("AGE", "SEX", "RACE")),
-          selected = "AGE",
+      regressor = teal.picks::picks(
+        teal.picks::datasets(
+          choices = "ADSL",
+          selected = "ADSL"
+        ),
+        teal.picks::variables(
+          choices = c("AGE", "SEX", "RACE"),
           multiple = TRUE,
           fixed = FALSE
-        )
+        ),
       ),
       decorators = list(
         plot = ggplot_caption_decorator("I am a Regression")
@@ -286,24 +283,22 @@ app <- init(
   data = data,
   modules = modules(
     tm_g_association(
-      ref = data_extract_spec(
-        dataname = "ADSL",
-        select = select_spec(
-          choices = variable_choices(
-            data[["ADSL"]],
-            c("SEX", "RACE", "COUNTRY", "ARM", "STRATA1", "STRATA2", "ITTFL", "BMRKR2")
-          ),
-          selected = "RACE"
+      ref = teal.picks::picks(
+        teal.picks::datasets(
+          choices = "ADSL",
+          selected = "ADSL"
+        ),
+        teal.picks::variables(
+          choices = c("SEX", "RACE", "COUNTRY", "ARM", "STRATA1", "STRATA2", "ITTFL", "BMRKR2"),
         )
       ),
-      vars = data_extract_spec(
-        dataname = "ADSL",
-        select = select_spec(
-          choices = variable_choices(
-            data[["ADSL"]],
-            c("SEX", "RACE", "COUNTRY", "ARM", "STRATA1", "STRATA2", "ITTFL", "BMRKR2")
-          ),
-          selected = "BMRKR2",
+      vars = teal.picks::picks(
+        teal.picks::datasets(
+          choices = "ADSL",
+          selected = "ADSL"
+        ),
+        teal.picks::variables(
+          choices = c("SEX", "RACE", "COUNTRY", "ARM", "STRATA1", "STRATA2", "ITTFL", "BMRKR2"),
           multiple = TRUE
         )
       ),
@@ -380,28 +375,39 @@ app <- init(
   data = data,
   modules = modules(
     tm_g_distribution(
-      dist_var = data_extract_spec(
-        dataname = "ADSL",
-        select = select_spec(
-          choices = variable_choices(data[["ADSL"]], c("AGE", "BMRKR1")),
+      dist_var = teal.picks::picks(
+        teal.picks::datasets(
+          choices = "ADSL",
+          selected = "ADSL"
+        ),
+        teal.picks::variables(
+          choices = c("AGE", "BMRKR1"),
           selected = "BMRKR1",
           multiple = FALSE,
           fixed = FALSE
         )
       ),
-      strata_var = data_extract_spec(
-        dataname = "ADSL",
-        filter = filter_spec(
-          vars = vars,
+      strata_var = teal.picks::picks(
+        teal.picks::datasets(
+          choices = "ADSL",
+          selected = "ADSL"
+        ),
+        teal.picks::variables(
+          choices = vars,
           multiple = TRUE
-        )
+        ),
+        teal.picks::values()
       ),
-      group_var = data_extract_spec(
-        dataname = "ADSL",
-        filter = filter_spec(
-          vars = vars,
+      group_var = teal.picks::picks(
+        teal.picks::datasets(
+          choices = "ADSL",
+          selected = "ADSL"
+        ),
+        teal.picks::variables(
+          choices = vars,
           multiple = TRUE
-        )
+        ),
+        teal.picks::values()
       ),
       decorators = list(
         summary_table = dt_table_decorator()
@@ -468,30 +474,28 @@ app <- init(
     tm_g_scatterplotmatrix(
       label = "Scatterplot matrix",
       variables = list(
-        data_extract_spec(
-          dataname = "ADSL",
-          select = select_spec(
-            choices = variable_choices(data[["ADSL"]]),
-            selected = c("AGE", "RACE", "SEX"),
+        teal.picks::picks(
+          teal.picks::datasets(
+            choices = "ADSL",
+            selected = "ADSL"
+          ),
+          teal.picks::variables(
+            choices = tidyselect::everything(),
             multiple = TRUE,
             ordered = TRUE
           )
         ),
-        data_extract_spec(
-          dataname = "ADRS",
-          filter = filter_spec(
-            label = "Select endpoints:",
-            vars = c("PARAMCD", "AVISIT"),
-            choices = value_choices(data[["ADRS"]], c("PARAMCD", "AVISIT"), c("PARAM", "AVISIT")),
-            selected = "INVET - END OF INDUCTION",
-            multiple = TRUE
+        teal.picks::picks(
+          teal.picks::datasets(
+            choices = "ADRS",
+            selected = "ADRS"
           ),
-          select = select_spec(
-            choices = variable_choices(data[["ADRS"]]),
-            selected = c("AGE", "AVAL", "ADY"),
+          teal.picks::variables(
+            choices = c("PARAMCD", "PARAM", "AVISIT"),
             multiple = TRUE,
             ordered = TRUE
-          )
+          ),
+          teal.picks::values()
         )
       ),
       decorators = list(
