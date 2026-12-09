@@ -150,6 +150,17 @@ testthat::describe("tm_g_distribution input validation", {
     )
   })
 
+  it("accepts decorators for all module outputs", {
+    decorators <- stats::setNames(
+      rep(list(teal::teal_transform_module()), 4),
+      c("histogram_plot", "qq_plot", "summary_table", "test_table")
+    )
+    testthat::expect_s3_class(
+      tm_g_distribution(dist_var = spec, decorators = decorators),
+      "teal_module"
+    )
+  })
+
   it("fails when transformators has invalid object types", {
     testthat::expect_error(
       tm_g_distribution(dist_var = spec, transformators = list("not a teal_transform_module")),

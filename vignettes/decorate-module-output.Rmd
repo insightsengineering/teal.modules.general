@@ -338,7 +338,7 @@ data <- within(data, {
   ADSL <- rADSL
 })
 fact_vars_adsl <- names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor)))
-vars <- choices_selected(variable_choices(data[["ADSL"]], fact_vars_adsl))
+vars <- fact_vars_adsl
 
 dt_table_decorator <- function(color1 = "pink", color2 = "lightblue") {
   teal_transform_module(
