@@ -100,6 +100,7 @@ mod2 <- tm_g_association(
     ),
     teal.picks::variables(
       choices = c("AGE", "SEX", "RACE", "COUNTRY"),
+      selected = c("AGE", "COUNTRY", "RACE")
       multiple = TRUE,
       fixed = FALSE
     )
