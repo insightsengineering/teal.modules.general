@@ -333,8 +333,7 @@ data <- within(data, {
   require(nestcolor)
   ADSL <- rADSL
 })
-fact_vars_adsl <- names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor)))
-vars <- fact_vars_adsl
+
 
 dt_table_decorator <- function(color1 = "pink", color2 = "lightblue") {
   teal_transform_module(
@@ -387,7 +386,7 @@ app <- init(
           choices = "ADSL"
         ),
         teal.picks::variables(
-          choices = vars,
+          choices = teal.picks::is_categorical(),
           multiple = TRUE
         ),
         teal.picks::values()
@@ -397,7 +396,7 @@ app <- init(
           choices = "ADSL"
         ),
         teal.picks::variables(
-          choices = vars,
+          choices = teal.picks::is_categorical(),
           multiple = TRUE
         ),
         teal.picks::values()
