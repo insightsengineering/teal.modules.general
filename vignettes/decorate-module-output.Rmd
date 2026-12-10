@@ -118,6 +118,7 @@ app <- init(
         teal.picks::datasets("ADSL"),
         teal.picks::variables(
           choices = teal.picks::is_categorical(),
+          selected = "SEX",
           multiple = FALSE,
           fixed = FALSE
         )
@@ -191,18 +192,18 @@ app <- init(
           choices = "ADSL"
         ),
         teal.picks::variables(
-          choices = tidyselect::everything(),
+          choices = tidyselect::where(is.numeric),
           multiple = FALSE,
-          fixed = TRUE
-        ),
-        teal.picks::values()
+        )
       ),
       regressor = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL"
+          choices = "ADSL",
+          selected = "ADSL"
         ),
         teal.picks::variables(
           choices = c("AGE", "SEX", "RACE"),
+          selected = "SEX",
           multiple = TRUE,
           fixed = FALSE
         ),
@@ -287,6 +288,7 @@ app <- init(
         ),
         teal.picks::variables(
           choices = c("SEX", "RACE", "COUNTRY", "ARM", "STRATA1", "STRATA2", "ITTFL", "BMRKR2"),
+          selected = "BMRKR2",
         )
       ),
       vars = teal.picks::picks(
@@ -295,6 +297,7 @@ app <- init(
         ),
         teal.picks::variables(
           choices = c("SEX", "RACE", "COUNTRY", "ARM", "STRATA1", "STRATA2", "ITTFL", "BMRKR2"),
+          selected = "COUNTRY",
           multiple = TRUE
         )
       ),
@@ -383,7 +386,8 @@ app <- init(
       ),
       strata_var = teal.picks::picks(
         teal.picks::datasets(
-          choices = "ADSL"
+          choices = "ADSL",
+          selected = "ADSL"
         ),
         teal.picks::variables(
           choices = teal.picks::is_categorical(),
@@ -472,13 +476,15 @@ app <- init(
           ),
           teal.picks::variables(
             choices = tidyselect::everything(),
+            selected = "RACE",
             multiple = TRUE,
             ordered = TRUE
           )
         ),
         teal.picks::picks(
           teal.picks::datasets(
-            choices = "ADRS"
+            choices = "ADRS",
+            selected = "ADRS"
           ),
           teal.picks::variables(
             choices = c("PARAMCD", "PARAM", "AVISIT"),
