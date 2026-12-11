@@ -60,20 +60,23 @@ mod1 <- tm_g_association(
   label = "Single wide dataset",
   ref = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
+      selected = "BMRKR1",
       fixed = FALSE
     )
   ),
   vars = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
-      selected = "BMRKR1",
+      selected = "AGE",
       multiple = TRUE,
       fixed = FALSE
     )
@@ -85,7 +88,8 @@ mod2 <- tm_g_association(
   label = "Two wide datasets",
   ref = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "SEX", "STRATA1", "RACE"),
@@ -96,7 +100,8 @@ mod2 <- tm_g_association(
   ),
   vars = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "SEX", "RACE", "COUNTRY"),
@@ -115,22 +120,22 @@ mod3 <- tm_g_association(
       choices = "ADTTE"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM"),
+      choices = everything(),
       multiple = FALSE,
       fixed = FALSE
-    ),
-    teal.picks::values()
+    )
   ),
   vars = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS"
+      choices = "ADRS",
+      selected = "ADRS"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM", "AVISIT"),
+      choices = c("AVALC", "BMRKR1", "BMRKR2", "ARM"),
+      selected = "AVALC",
       multiple = FALSE,
       fixed = FALSE
-    ),
-    teal.picks::values()
+    )
   )
 )
 
@@ -139,18 +144,19 @@ mod4 <- tm_g_association(
   label = "Wide and long datasets",
   ref = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADRS"
+      choices = "ADRS",
+      selected = "ADRS"
     ),
     teal.picks::variables(
       choices = c("PARAMCD", "PARAM", "AVISIT"),
       multiple = FALSE,
       fixed = FALSE
-    ),
-    teal.picks::values()
+    )
   ),
   vars = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = c("SEX", "AGE", "RACE", "COUNTRY", "BMRKR1", "STRATA1", "ARM"),
@@ -168,7 +174,8 @@ mod5 <- tm_g_association(
       choices = "ADRS"
     ),
     teal.picks::variables(
-      choices = tidyselect::everything(),
+      choices = c("AVAL", "AVALC"),
+      selected = "AVAL",
       multiple = FALSE,
       fixed = FALSE
     )
@@ -179,6 +186,7 @@ mod5 <- tm_g_association(
     ),
     teal.picks::variables(
       choices = tidyselect::everything(),
+      selected = "RACE",
       multiple = TRUE,
       fixed = FALSE
     )
@@ -193,18 +201,19 @@ mod6 <- tm_g_association(
       choices = "ADLB"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM", "AVISIT"),
+      choices = c("AVAL", "CHG2", "PCHG2"),
+      selected = "AVAL",
       multiple = FALSE,
       fixed = FALSE
-    ),
-    teal.picks::values()
+    )
   ),
   vars = teal.picks::picks(
     teal.picks::datasets(
       choices = "ADLB"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM", "AVISIT"),
+      choices = tidyselect::everything(),
+      selected = "STRATA1",
       multiple = FALSE,
       fixed = FALSE
     ),
