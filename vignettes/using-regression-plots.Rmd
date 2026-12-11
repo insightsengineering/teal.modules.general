@@ -65,7 +65,8 @@ mod1 <- tm_a_regression(
   label = "Single wide dataset",
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR1", "BMRKR2"),
@@ -76,7 +77,8 @@ mod1 <- tm_a_regression(
   ),
   regressor = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "SEX", "RACE"),
@@ -93,7 +95,8 @@ mod2 <- tm_a_regression(
   default_plot_type = 2,
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR1", "BMRKR2"),
@@ -104,7 +107,8 @@ mod2 <- tm_a_regression(
   ),
   regressor = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = c("AGE", "SEX", "RACE"),
@@ -121,10 +125,12 @@ mod3 <- tm_a_regression(
   default_plot_type = 2,
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADTTE"
+      choices = "ADTTE",
+      selected = "ADTTE"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM"),
+      choices = c("AVAL", "CNSR"),
+      selected = "AVAL",
       multiple = FALSE,
       fixed = FALSE
     ),
@@ -132,10 +138,12 @@ mod3 <- tm_a_regression(
   ),
   regressor = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADTTE"
+      choices = "ADTTE",
+      selected = "ADTTE"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM"),
+      choices = c("AGE", "CNSR", "SEX"),
+      selected = c("AGE", "CNSR", "SEX"),
       multiple = TRUE
     ),
     teal.picks::values()
@@ -147,10 +155,12 @@ mod4 <- tm_a_regression(
   label = "Wide and long datasets",
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB"
+      choices = "ADLB",
+      selected = "ADLB"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM", "AVISIT"),
+      choices = "AVAL",
+      selected = "AVAL",
       multiple = FALSE,
       fixed = TRUE
     ),
@@ -158,7 +168,8 @@ mod4 <- tm_a_regression(
   ),
   regressor = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADSL"
+      choices = "ADSL",
+      selected = "ADSL"
     ),
     teal.picks::variables(
       choices = c("BMRKR1", "BMRKR2", "AGE"),
@@ -175,10 +186,12 @@ mod5 <- tm_a_regression(
   default_plot_type = 2,
   response = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB"
+      choices = "ADLB",
+      selected = "ADLB"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM", "AVISIT"),
+      choices = "AVAL",
+      selected = "AVAL",
       multiple = FALSE,
       fixed = TRUE
     ),
@@ -186,10 +199,12 @@ mod5 <- tm_a_regression(
   ),
   regressor = teal.picks::picks(
     teal.picks::datasets(
-      choices = "ADLB"
+      choices = "ADLB",
+      selected = "ADLB"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM", "AVISIT"),
+      choices = c("AVAL", "AGE", "BMRKR1", "BMRKR2", "SEX", "ARM"),
+      selected = c("AGE", "BMRKR1"),
       multiple = TRUE
     ),
     teal.picks::values()

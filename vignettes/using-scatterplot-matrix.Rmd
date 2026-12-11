@@ -76,7 +76,7 @@ mod1 <- tm_g_scatterplotmatrix(
 mod2 <- tm_g_scatterplotmatrix(
   "One long dataset",
   variables = picks(
-    datasets("ADTTE"),
+    datasets("ADTTE", "ADTTE"),
     variables(
       c("AVAL", "BMRKR1", "BMRKR2"),
       c("AVAL", "BMRKR1", "BMRKR2"),

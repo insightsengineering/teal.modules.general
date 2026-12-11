@@ -91,7 +91,8 @@ mod2 <- tm_t_crosstable(
       choices = "ADLB"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM"),
+      choices = tidyselect::everything(),
+      selected = "AVISIT",
       multiple = TRUE,
       fixed = FALSE,
       ordered = TRUE
@@ -103,7 +104,8 @@ mod2 <- tm_t_crosstable(
       choices = "ADLB"
     ),
     teal.picks::variables(
-      choices = c("PARAMCD", "PARAM"),
+      choices = tidyselect::everything(),
+      selected = "LOQFL",
       multiple = FALSE,
       fixed = FALSE
     ),
