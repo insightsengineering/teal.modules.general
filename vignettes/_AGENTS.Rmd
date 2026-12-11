@@ -7,7 +7,7 @@ output:
   github_document:
     html_preview: false
 params:
-  url:  "https://raw.githubusercontent.com/insightsengineering/teal/refs/heads/main/SHARED_AGENTS.md"
+  url:  "https://raw.githubusercontent.com/pharmaverse/teal/refs/heads/main/SHARED_AGENTS.md"
 ---
 # teal.modules.general R Package Development Guide
 

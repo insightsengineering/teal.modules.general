@@ -54,23 +54,24 @@ combinations of data sets.
 # configuration for the single wide dataset
 mod1 <- tm_outliers(
   label = "Single wide dataset",
-  outlier_var = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variable:",
-      choices = variable_choices(data[["ADSL"]], c("AGE", "BMRKR1")),
+  outlier_var = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = c("AGE", "BMRKR1"),
       selected = "AGE",
       fixed = FALSE
     )
   ),
-  categorical_var = data_extract_spec(
-    dataname = "ADSL",
-    select = select_spec(
-      label = "Select variables:",
-      choices = variable_choices(
-        data[["ADSL"]],
-        subset = names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor)))
-      ),
+  categorical_var = teal.picks::picks(
+    teal.picks::datasets(
+      choices = "ADSL",
+      selected = "ADSL"
+    ),
+    teal.picks::variables(
+      choices = names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor))),
       selected = "RACE",
       multiple = FALSE,
       fixed = FALSE
@@ -81,36 +82,25 @@ mod1 <- tm_outliers(
 # configuration for the wide and long datasets
 mod2 <- tm_outliers(
   label = "Wide and long datasets",
-  outlier_var = list(
-    data_extract_spec(
-      dataname = "ADSL",
-      select = select_spec(
-        label = "Select variable:",
-        choices = variable_choices(data[["ADSL"]], c("AGE", "BMRKR1")),
-        selected = "AGE",
-        fixed = FALSE
-      )
+  outlier_var = teal.picks::picks(
+    teal.picks::datasets(
+      choices = c("ADSL", "ADLB"),
+      selected = "ADSL"
     ),
-    data_extract_spec(
-      dataname = "ADLB",
-      select = select_spec(
-        label = "Select variable:",
-        choices = variable_choices(data[["ADLB"]], c("AVAL", "CHG2")),
-        selected = "AVAL",
-        multiple = FALSE,
-        fixed = FALSE
-      )
+    teal.picks::variables(
+      choices = c(c("AGE", "BMRKR1"), c("AVAL", "CHG2")),
+      selected = "AGE",
+      multiple = FALSE,
+      fixed = FALSE
     )
   ),
   categorical_var =
-    data_extract_spec(
-      dataname = "ADSL",
-      select = select_spec(
-        label = "Select variables:",
-        choices = variable_choices(
-          data[["ADSL"]],
-          subset = names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor)))
-        ),
+    teal.picks::picks(
+      teal.picks::datasets(
+        choices = "ADSL"
+      ),
+      teal.picks::variables(
+        choices = names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor))),
         selected = "RACE",
         multiple = FALSE,
         fixed = FALSE
@@ -121,50 +111,28 @@ mod2 <- tm_outliers(
 # configuration for the multiple long datasets
 mod3 <- tm_outliers(
   label = "Multiple long datasets",
-  outlier_var = list(
-    data_extract_spec(
-      dataname = "ADRS",
-      select = select_spec(
-        label = "Select variable:",
-        choices = variable_choices(data[["ADRS"]], c("ADY", "EOSDY")),
-        selected = "ADY",
-        fixed = FALSE
-      )
+  outlier_var = teal.picks::picks(
+    teal.picks::datasets(
+      choices = c("ADRS", "ADLB"),
+      selected = "ADRS"
     ),
-    data_extract_spec(
-      dataname = "ADLB",
-      select = select_spec(
-        label = "Select variable:",
-        choices = variable_choices(data[["ADLB"]], c("AVAL", "CHG2")),
-        selected = "AVAL",
-        multiple = FALSE,
-        fixed = FALSE
-      )
+    teal.picks::variables(
+      choices = c(c("ADY", "EOSDY"), c("AVAL", "CHG2")),
+      selected = "ADY",
+      multiple = FALSE,
+      fixed = FALSE
     )
   ),
-  categorical_var = list(
-    data_extract_spec(
-      dataname = "ADRS",
-      select = select_spec(
-        label = "Select variables:",
-        choices = variable_choices(data[["ADRS"]], c("ARM", "ACTARM")),
-        selected = "ARM",
-        multiple = FALSE,
-        fixed = FALSE
-      )
+  categorical_var = teal.picks::picks(
+    teal.picks::datasets(
+      choices = c("ADRS", "ADLB"),
+      selected = "ADRS"
     ),
-    data_extract_spec(
-      dataname = "ADLB",
-      select = select_spec(
-        label = "Select variables:",
-        choices = variable_choices(
-          data[["ADLB"]],
-          subset = names(Filter(isTRUE, sapply(data[["ADLB"]], is.factor)))
-        ),
-        selected = "RACE",
-        multiple = FALSE,
-        fixed = FALSE
-      )
+    teal.picks::variables(
+      choices = c(c("ARM", "ACTARM"), names(Filter(isTRUE, sapply(data[["ADLB"]], is.factor)))),
+      selected = "ARM",
+      multiple = FALSE,
+      fixed = FALSE
     )
   )
 )
