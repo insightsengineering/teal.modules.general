@@ -133,7 +133,7 @@ mod3 <- tm_g_association(
     teal.picks::variables(
       choices = c("AVALC", "BMRKR1", "BMRKR2", "ARM"),
       selected = "AVALC",
-      multiple = FALSE,
+      multiple = TRUE,
       fixed = FALSE
     )
   )

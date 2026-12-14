@@ -71,7 +71,7 @@ mod1 <- tm_outliers(
       selected = "ADSL"
     ),
     teal.picks::variables(
-      choices = names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor))),
+      choices = teal.picks::is_categorical(),
       selected = "RACE",
       multiple = FALSE,
       fixed = FALSE
@@ -100,7 +100,7 @@ mod2 <- tm_outliers(
         choices = "ADSL"
       ),
       teal.picks::variables(
-        choices = names(Filter(isTRUE, sapply(data[["ADSL"]], is.factor))),
+        choices = teal.picks::is_categorical(),
         selected = "RACE",
         multiple = FALSE,
         fixed = FALSE
@@ -129,7 +129,7 @@ mod3 <- tm_outliers(
       selected = "ADRS"
     ),
     teal.picks::variables(
-      choices = c(c("ARM", "ACTARM"), names(Filter(isTRUE, sapply(data[["ADLB"]], is.factor)))),
+      choices = teal.picks::is_categorical(),
       selected = "ARM",
       multiple = FALSE,
       fixed = FALSE
