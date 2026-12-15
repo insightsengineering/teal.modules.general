@@ -886,9 +886,9 @@ plot_var_summary <- function(qenv,
       angle = ggplot2_args[["theme"]][["axis.text.x"]][["angle"]]
     )
   }
-  qenv_plot <- within(qenv_plot, {
-    plot
-  })
+  # qenv_plot <- within(qenv_plot, {
+  #   plot
+  # })
 }
 
 is_num_var_short <- function(.unique_records_for_factor, input, data_for_analysis) {
