@@ -252,12 +252,10 @@ describe("Test for server function", {
         set_default_args(session, "Response vs Regressor", selectors)
         session$flushReact()
         testthat::expect_s4_class(validated_q(), "teal_data")
-        if (!isTRUE(as.logical(Sys.getenv("R_COVR", "FALSE")))) {
           output_result <- output_q()
           testthat::expect_s4_class(output_result, "teal_data")
           plot_result <- plot_r()
           testthat::expect_s3_class(plot_result, "ggplot")
-        }
       }
     )
   })
@@ -271,12 +269,10 @@ describe("Test for server function", {
         set_default_args(session, "Residuals vs Leverage", selectors)
         session$flushReact()
         testthat::expect_s4_class(validated_q(), "teal_data")
-        if (!isTRUE(as.logical(Sys.getenv("R_COVR", "FALSE")))) {
           output_result <- output_q()
           testthat::expect_s4_class(output_result, "teal_data")
           plot_result <- plot_r()
           testthat::expect_s3_class(plot_result, "ggplot")
-        }
       }
     )
   })
@@ -290,12 +286,10 @@ describe("Test for server function", {
         set_default_args(session, "Residuals vs Fitted", selectors)
         session$flushReact()
         testthat::expect_s4_class(validated_q(), "teal_data")
-        if (!isTRUE(as.logical(Sys.getenv("R_COVR", "FALSE")))) {
           output_result <- output_q()
           testthat::expect_s4_class(output_result, "teal_data")
           plot_result <- plot_r()
           testthat::expect_s3_class(plot_result, "ggplot")
-        }
       }
     )
   })
@@ -309,12 +303,10 @@ describe("Test for server function", {
         set_default_args(session, "Scale-Location", selectors)
         session$flushReact()
         testthat::expect_s4_class(validated_q(), "teal_data")
-        if (!isTRUE(as.logical(Sys.getenv("R_COVR", "FALSE")))) {
           output_result <- output_q()
           testthat::expect_s4_class(output_result, "teal_data")
           plot_result <- plot_r()
           testthat::expect_s3_class(plot_result, "ggplot")
-        }
       }
     )
   })
@@ -328,12 +320,10 @@ describe("Test for server function", {
         set_default_args(session, "Cook's distance", selectors)
         session$flushReact()
         testthat::expect_s4_class(validated_q(), "teal_data")
-        if (!isTRUE(as.logical(Sys.getenv("R_COVR", "FALSE")))) {
           output_result <- output_q()
           testthat::expect_s4_class(output_result, "teal_data")
           plot_result <- plot_r()
           testthat::expect_s3_class(plot_result, "ggplot")
-        }
       }
     )
   })
@@ -347,12 +337,10 @@ describe("Test for server function", {
         set_default_args(session, "Normal Q-Q", selectors)
         session$flushReact()
         testthat::expect_s4_class(validated_q(), "teal_data")
-        if (!isTRUE(as.logical(Sys.getenv("R_COVR", "FALSE")))) {
           output_result <- output_q()
           testthat::expect_s4_class(output_result, "teal_data")
           plot_result <- plot_r()
           testthat::expect_s3_class(plot_result, "ggplot")
-        }
       }
     )
   })
@@ -366,12 +354,10 @@ describe("Test for server function", {
         set_default_args(session, "Cook's dist vs Leverage", selectors)
         session$flushReact()
         testthat::expect_s4_class(validated_q(), "teal_data")
-        if (!isTRUE(as.logical(Sys.getenv("R_COVR", "FALSE")))) {
           output_result <- output_q()
           testthat::expect_s4_class(output_result, "teal_data")
           plot_result <- plot_r()
           testthat::expect_s3_class(plot_result, "ggplot")
-        }
       }
     )
   })

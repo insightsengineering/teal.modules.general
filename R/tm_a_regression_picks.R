@@ -321,7 +321,6 @@ srv_a_regression.picks <- function(id,
           )
         }
         fit_summary <- summary(fit)
-        fit_summary
       })
       teal.reporter::teal_card(anl_fit) <- c(teal.reporter::teal_card(anl_fit), "## Plot")
       anl_fit
