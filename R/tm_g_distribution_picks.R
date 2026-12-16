@@ -917,7 +917,17 @@ srv_g_distribution.picks <- function(id,
         )
       }
 
-      within(obj, summary_table <- rtables::df_to_tt(summary_table_data))
+      within(
+        obj,
+        summary_table <- DT::datatable(
+          summary_table_data,
+          options = list(
+            autoWidth = TRUE,
+            columnDefs = list(list(width = "200px", targets = "_all"))
+          ),
+          rownames = FALSE
+        )
+      )
     })
 
     decorated_output_q <- teal::srv_transform_teal_data(
@@ -929,16 +939,7 @@ srv_g_distribution.picks <- function(id,
 
     output_r <- reactive({
       obj <- req(decorated_output_q())
-
-      # todo: why summary_table_data is returned while summary_table is printed in a code?
-      DT::datatable(
-        obj[["summary_table_data"]],
-        options = list(
-          autoWidth = TRUE,
-          columnDefs = list(list(width = "200px", targets = "_all"))
-        ),
-        rownames = FALSE
-      )
+      obj[["summary_table"]]
     })
 
     output$summary_table <- DT::renderDataTable(output_r())
