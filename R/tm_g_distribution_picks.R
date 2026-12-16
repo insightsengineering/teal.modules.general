@@ -73,7 +73,7 @@ tm_g_distribution.picks <- function(label = "Distribution Module",
   checkmate::assert_multi_class(pre_output, c("shiny.tag", "shiny.tag.list", "html"), null.ok = TRUE)
   checkmate::assert_multi_class(post_output, c("shiny.tag", "shiny.tag.list", "html"), null.ok = TRUE)
 
-  assert_decorators(decorators, names = c("histogram_plot", "qq_plot"))
+  assert_decorators(decorators, names = c("histogram_plot", "qq_plot", "summary_table", "test_table"))
 
   # End of assertions
 
@@ -114,10 +114,10 @@ ui_g_distribution.picks <- function(id,
     decorators = select_decorators(decorators, "histogram_plot")
   )
   qq_elem <- .ui_qq(ns("qq_plot"), decorators = select_decorators(decorators, "qq_plot"))
-  summary_table_elem <- .ui_summary_table(ns("summary_table"), select_decorators(decorators, "Statistics Table"))
+  summary_table_elem <- .ui_summary_table(ns("summary_table"), select_decorators(decorators, "summary_table"))
   test_table_elem <- .ui_test_table(ns("test_table"),
     is_stratified = !is.null(strata_var),
-    decorators = select_decorators(decorators, "Test Table")
+    decorators = select_decorators(decorators, "test_table")
   )
 
   teal.widgets::standard_layout(
@@ -469,7 +469,7 @@ srv_g_distribution.picks <- function(id,
         merged$data()
       }),
       variables = merged$variables,
-      decorators = select_decorators(decorators, "Statistics Table")
+      decorators = select_decorators(decorators, "summary_table")
     )
 
     test_q <- reactive({
@@ -519,7 +519,7 @@ srv_g_distribution.picks <- function(id,
       data = test_q,
       variables = merged$variables,
       t_dist = reactive(input$t_dist),
-      decorators = select_decorators(decorators, "Test Table")
+      decorators = select_decorators(decorators, "test_table")
     )
 
     decorated_output_q <- reactive({
@@ -917,7 +917,17 @@ srv_g_distribution.picks <- function(id,
         )
       }
 
-      within(obj, summary_table <- rtables::df_to_tt(summary_table_data))
+      within(
+        obj,
+        summary_table <- DT::datatable(
+          summary_table_data,
+          options = list(
+            autoWidth = TRUE,
+            columnDefs = list(list(width = "200px", targets = "_all"))
+          ),
+          rownames = FALSE
+        )
+      )
     })
 
     decorated_output_q <- teal::srv_transform_teal_data(
@@ -929,16 +939,7 @@ srv_g_distribution.picks <- function(id,
 
     output_r <- reactive({
       obj <- req(decorated_output_q())
-
-      # todo: why summary_table_data is returned while summary_table is printed in a code?
-      DT::datatable(
-        obj[["summary_table_data"]],
-        options = list(
-          autoWidth = TRUE,
-          columnDefs = list(list(width = "200px", targets = "_all"))
-        ),
-        rownames = FALSE
-      )
+      obj[["summary_table"]]
     })
 
     output$summary_table <- DT::renderDataTable(output_r())

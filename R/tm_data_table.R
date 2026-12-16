@@ -239,7 +239,7 @@ srv_data_table <- function(id,
         )
       )
     }) |>
-      bindCache(datanames_r()) |>
+      bindCache(datanames_r(), session$ns("data_tables"), cache = "session") |>
       bindEvent(datanames_r())
 
 
