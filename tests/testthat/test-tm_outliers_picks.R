@@ -67,7 +67,7 @@ describe("input validation test for module tm_outliers.picks", {
   it("throws an error if the assumption is not valid for argument 'ggplot2_args'", {
     expect_error(
       tm_outliers(ggplot2_args = list(unsupported = teal.widgets::ggplot2_args())),
-      "Assertion on 'names(ggplot2_args)' failed"
+      "Assertion on 'names\\(ggplot2_args\\)' failed"
     )
   })
 
