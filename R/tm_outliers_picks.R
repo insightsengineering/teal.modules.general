@@ -1005,7 +1005,7 @@ srv_outliers.picks <- function(id, # nolint: object_name_linter.
       }
     })
 
-    choices <- reactive(teal.transform::variable_choices(data_obj()[[outlier_dataname()]]))
+    choices <- reactive(colnames(data_obj()[[outlier_dataname()]]))
 
     observeEvent(common_code_q(), {
       ANL_OUTLIER <- common_code_q()[["ANL_OUTLIER"]]
