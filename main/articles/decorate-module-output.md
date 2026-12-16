@@ -19,9 +19,9 @@ separate parameters: `transformators` and `decorators`.
 To get a complete understanding refer the following vignettes:
 
 - Transforming the input data in [this
-  vignette](https://insightsengineering.github.io/teal/latest-tag/articles/transform-input-data.html).
+  vignette](https://pharmaverse.github.io/teal/latest-tag/articles/transform-input-data.html).
 - Transforming module output in [this
-  vignette](https://insightsengineering.github.io/teal/latest-tag/articles/transform-module-output.html).
+  vignette](https://pharmaverse.github.io/teal/latest-tag/articles/transform-module-output.html).
 
 ## Outputs that can be decorated
 
@@ -102,26 +102,21 @@ can be applied to modify this object.
 `  modules ``=`` ``modules``(`\
 `    `[`tm_t_crosstable`](https://insightsengineering.github.io/teal.modules.general/reference/tm_t_crosstable.md)`(`\
 `      label ``=`` ``"Cross Table"``,`\
-`      x ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        select ``=`` ``select_spec``(`\
-`          choices ``=`` ``variable_choices``(``data``[[``"ADSL"``]``]``, subset ``=`` ``function``(``data``)`` ``{`\
-`            ``idx`` ``<-`` ``!`[`vapply`](https://rdrr.io/r/base/lapply.html)`(``data``, ``inherits``, `[`logical`](https://rdrr.io/r/base/logical.html)`(``1``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"POSIXct"``, ``"POSIXlt"``)``)`\
-`            `[`names`](https://rdrr.io/r/base/names.html)`(``data``)``[``idx``]`\
-`          ``}``)``,`\
-`          selected ``=`` ``"COUNTRY"``,`\
+`      x ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(``"ADSL"``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``function``(``x``)`` ``!`[`inherits`](https://rdrr.io/r/base/class.html)`(``x``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Date"``, ``"POSIXct"``, ``"POSIXlt"``)``)``,`\
 `          multiple ``=`` ``TRUE``,`\
-`          ordered ``=`` ``TRUE`\
+`          fixed ``=`` ``FALSE`\
 `        ``)`\
 `      ``)``,`\
-`      y ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        select ``=`` ``select_spec``(`\
-`          choices ``=`` ``variable_choices``(``data``[[``"ADSL"``]``]``, subset ``=`` ``function``(``data``)`` ``{`\
-`            ``idx`` ``<-`` `[`vapply`](https://rdrr.io/r/base/lapply.html)`(``data``, ``is.factor``, `[`logical`](https://rdrr.io/r/base/logical.html)`(``1``)``)`\
-`            `[`names`](https://rdrr.io/r/base/names.html)`(``data``)``[``idx``]`\
-`          ``}``)``,`\
-`          selected ``=`` ``"SEX"`\
+`      y ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(``"ADSL"``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``teal.picks``::`[`is_categorical`](https://rdrr.io/pkg/teal.picks/man/tidyselectors.html)`(``)``,`\
+`          selected ``=`` ``"SEX"``,`\
+`          multiple ``=`` ``FALSE``,`\
+`          fixed ``=`` ``FALSE`\
 `        ``)`\
 `      ``)``,`\
 `      decorators ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
@@ -176,25 +171,26 @@ Here’s an example to showcase how you can edit an output of class
 `  modules ``=`` ``modules``(`\
 `    `[`tm_a_regression`](https://insightsengineering.github.io/teal.modules.general/reference/tm_a_regression.md)`(`\
 `      label ``=`` ``"Regression"``,`\
-`      response ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        select ``=`` ``select_spec``(`\
-`          label ``=`` ``"Select variable:"``,`\
-`          choices ``=`` ``"BMRKR1"``,`\
-`          selected ``=`` ``"BMRKR1"``,`\
+`      response ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``"ADSL"`\
+`        ``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``tidyselect``::`[`where`](https://tidyselect.r-lib.org/reference/where.html)`(``is.numeric``)``,`\
 `          multiple ``=`` ``FALSE``,`\
-`          fixed ``=`` ``TRUE`\
 `        ``)`\
 `      ``)``,`\
-`      regressor ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        select ``=`` ``select_spec``(`\
-`          label ``=`` ``"Select variables:"``,`\
-`          choices ``=`` ``variable_choices``(``data``[[``"ADSL"``]``]``, `[`c`](https://rdrr.io/r/base/c.html)`(``"AGE"``, ``"SEX"``, ``"RACE"``)``)``,`\
-`          selected ``=`` ``"AGE"``,`\
+`      regressor ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``"ADSL"``,`\
+`          selected ``=`` ``"ADSL"`\
+`        ``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"AGE"``, ``"SEX"``, ``"RACE"``)``,`\
+`          selected ``=`` ``"SEX"``,`\
 `          multiple ``=`` ``TRUE``,`\
 `          fixed ``=`` ``FALSE`\
-`        ``)`\
+`        ``)``,`\
 `      ``)``,`\
 `      decorators ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `        plot ``=`` ``ggplot_caption_decorator``(``"I am a Regression"``)`\
@@ -258,24 +254,22 @@ Here’s an example to showcase how you can edit an output of class
 `  data ``=`` ``data``,`\
 `  modules ``=`` ``modules``(`\
 `    `[`tm_g_association`](https://insightsengineering.github.io/teal.modules.general/reference/tm_g_association.md)`(`\
-`      ref ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        select ``=`` ``select_spec``(`\
-`          choices ``=`` ``variable_choices``(`\
-`            ``data``[[``"ADSL"``]``]``,`\
-`            `[`c`](https://rdrr.io/r/base/c.html)`(``"SEX"``, ``"RACE"``, ``"COUNTRY"``, ``"ARM"``, ``"STRATA1"``, ``"STRATA2"``, ``"ITTFL"``, ``"BMRKR2"``)`\
-`          ``)``,`\
-`          selected ``=`` ``"RACE"`\
+`      ref ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``"ADSL"`\
+`        ``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"SEX"``, ``"RACE"``, ``"COUNTRY"``, ``"ARM"``, ``"STRATA1"``, ``"STRATA2"``, ``"ITTFL"``, ``"BMRKR2"``)``,`\
+`          selected ``=`` ``"BMRKR2"``,`\
 `        ``)`\
 `      ``)``,`\
-`      vars ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        select ``=`` ``select_spec``(`\
-`          choices ``=`` ``variable_choices``(`\
-`            ``data``[[``"ADSL"``]``]``,`\
-`            `[`c`](https://rdrr.io/r/base/c.html)`(``"SEX"``, ``"RACE"``, ``"COUNTRY"``, ``"ARM"``, ``"STRATA1"``, ``"STRATA2"``, ``"ITTFL"``, ``"BMRKR2"``)`\
-`          ``)``,`\
-`          selected ``=`` ``"BMRKR2"``,`\
+`      vars ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``"ADSL"`\
+`        ``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"SEX"``, ``"RACE"``, ``"COUNTRY"``, ``"ARM"``, ``"STRATA1"``, ``"STRATA2"``, ``"ITTFL"``, ``"BMRKR2"``)``,`\
+`          selected ``=`` ``"COUNTRY"``,`\
 `          multiple ``=`` ``TRUE`\
 `        ``)`\
 `      ``)``,`\
@@ -284,7 +278,20 @@ Here’s an example to showcase how you can edit an output of class
 `      ``)`\
 `    ``)`\
 `  ``)`\
-`)`\
+`)`
+
+    ## Warning in teal.picks::picks(teal.picks::datasets(choices = "ADSL"),
+    ## teal.picks::variables(choices = c("SEX", : variables has eager choices
+    ## (character) while datasets has dynamic choices. It is not guaranteed that
+    ## explicitly defined choices will be a subset of data selected in a previous
+    ## element.
+
+    ## Warning in teal.picks::picks(teal.picks::datasets(choices = "ADSL"),
+    ## teal.picks::variables(choices = c("SEX", : variables has eager choices
+    ## (character) while datasets has dynamic choices. It is not guaranteed that
+    ## explicitly defined choices will be a subset of data selected in a previous
+    ## element.
+
 \
 `if`` ``(`[`interactive`](https://rdrr.io/r/base/interactive.html)`(``)``)`` ``{`\
 `  ``shinyApp``(``app``$``ui``, ``app``$``server``)`\
@@ -305,8 +312,7 @@ package to learn more about extending the `datatables` objects.
 `  `[`require`](https://rdrr.io/r/base/library.html)`(`[`nestcolor`](https://insightsengineering.github.io/nestcolor/)`)`\
 `  ``ADSL`` ``<-`` ``rADSL`\
 `}``)`\
-`fact_vars_adsl`` ``<-`` `[`names`](https://rdrr.io/r/base/names.html)`(`[`Filter`](https://rdrr.io/r/base/funprog.html)`(``isTRUE``, `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``data``[[``"ADSL"``]``]``, ``is.factor``)``)``)`\
-`vars`` ``<-`` ``choices_selected``(``variable_choices``(``data``[[``"ADSL"``]``]``, ``fact_vars_adsl``)``)`\
+\
 \
 `dt_table_decorator`` ``<-`` ``function``(``color1`` ``=`` ``"pink"``, ``color2`` ``=`` ``"lightblue"``)`` ``{`\
 `  ``teal_transform_module``(`\
@@ -316,7 +322,7 @@ package to learn more about extending the `datatables` objects.
 `        ``NS``(``id``, ``"color"``)``,`\
 `        ``"Table Color"``,`\
 `        choices ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"white"``, ``color1``, ``color2``)``,`\
-`        selected ``=`` ``"Default"`\
+`        selected ``=`` ``"white"`\
 `      ``)`\
 `    ``}``,`\
 `    server ``=`` ``function``(``id``, ``data``)`` ``{`\
@@ -326,7 +332,7 @@ package to learn more about extending the `datatables` objects.
 `            ``{`\
 `              ``summary_table`` ``<-`` ``DT``::`[`formatStyle`](https://rdrr.io/pkg/DT/man/formatCurrency.html)`(`\
 `                ``summary_table``,`\
-`                columns ``=`` `[`attr`](https://rdrr.io/r/base/attr.html)`(``summary_table``$``x``, ``"colnames"``)``[``-``1``]``,`\
+`                columns ``=`` `[`attr`](https://rdrr.io/r/base/attr.html)`(``summary_table``$``x``, ``"colnames"``)``,`\
 `                target ``=`` ``"row"``,`\
 `                backgroundColor ``=`` ``color`\
 `              ``)`\
@@ -343,28 +349,38 @@ package to learn more about extending the `datatables` objects.
 `  data ``=`` ``data``,`\
 `  modules ``=`` ``modules``(`\
 `    `[`tm_g_distribution`](https://insightsengineering.github.io/teal.modules.general/reference/tm_g_distribution.md)`(`\
-`      dist_var ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        select ``=`` ``select_spec``(`\
-`          choices ``=`` ``variable_choices``(``data``[[``"ADSL"``]``]``, `[`c`](https://rdrr.io/r/base/c.html)`(``"AGE"``, ``"BMRKR1"``)``)``,`\
+`      dist_var ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``"ADSL"``,`\
+`          selected ``=`` ``"ADSL"`\
+`        ``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"AGE"``, ``"BMRKR1"``)``,`\
 `          selected ``=`` ``"BMRKR1"``,`\
 `          multiple ``=`` ``FALSE``,`\
 `          fixed ``=`` ``FALSE`\
 `        ``)`\
 `      ``)``,`\
-`      strata_var ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        filter ``=`` ``filter_spec``(`\
-`          vars ``=`` ``vars``,`\
+`      strata_var ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``"ADSL"``,`\
+`          selected ``=`` ``"ADSL"`\
+`        ``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``teal.picks``::`[`is_categorical`](https://rdrr.io/pkg/teal.picks/man/tidyselectors.html)`(``)``,`\
 `          multiple ``=`` ``TRUE`\
-`        ``)`\
+`        ``)``,`\
+`        ``teal.picks``::`[`values`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(``)`\
 `      ``)``,`\
-`      group_var ``=`` ``data_extract_spec``(`\
-`        dataname ``=`` ``"ADSL"``,`\
-`        filter ``=`` ``filter_spec``(`\
-`          vars ``=`` ``vars``,`\
+`      group_var ``=`` ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`        ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``"ADSL"`\
+`        ``)``,`\
+`        ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          choices ``=`` ``teal.picks``::`[`is_categorical`](https://rdrr.io/pkg/teal.picks/man/tidyselectors.html)`(``)``,`\
 `          multiple ``=`` ``TRUE`\
-`        ``)`\
+`        ``)``,`\
+`        ``teal.picks``::`[`values`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(``)`\
 `      ``)``,`\
 `      decorators ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
 `        summary_table ``=`` ``dt_table_decorator``(``)`\
@@ -424,30 +440,28 @@ and standard ggplot2 theme modifications.
 `    `[`tm_g_scatterplotmatrix`](https://insightsengineering.github.io/teal.modules.general/reference/tm_g_scatterplotmatrix.md)`(`\
 `      label ``=`` ``"Scatterplot matrix"``,`\
 `      variables ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`        ``data_extract_spec``(`\
-`          dataname ``=`` ``"ADSL"``,`\
-`          select ``=`` ``select_spec``(`\
-`            choices ``=`` ``variable_choices``(``data``[[``"ADSL"``]``]``)``,`\
-`            selected ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"AGE"``, ``"RACE"``, ``"SEX"``)``,`\
+`        ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`            choices ``=`` ``"ADSL"`\
+`          ``)``,`\
+`          ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`            choices ``=`` ``tidyselect``::`[`everything`](https://tidyselect.r-lib.org/reference/everything.html)`(``)``,`\
+`            selected ``=`` ``"RACE"``,`\
 `            multiple ``=`` ``TRUE``,`\
 `            ordered ``=`` ``TRUE`\
 `          ``)`\
 `        ``)``,`\
-`        ``data_extract_spec``(`\
-`          dataname ``=`` ``"ADRS"``,`\
-`          filter ``=`` ``filter_spec``(`\
-`            label ``=`` ``"Select endpoints:"``,`\
-`            vars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"PARAMCD"``, ``"AVISIT"``)``,`\
-`            choices ``=`` ``value_choices``(``data``[[``"ADRS"``]``]``, `[`c`](https://rdrr.io/r/base/c.html)`(``"PARAMCD"``, ``"AVISIT"``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``"PARAM"``, ``"AVISIT"``)``)``,`\
-`            selected ``=`` ``"INVET - END OF INDUCTION"``,`\
-`            multiple ``=`` ``TRUE`\
+`        ``teal.picks``::`[`picks`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`          ``teal.picks``::`[`datasets`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`            choices ``=`` ``"ADRS"``,`\
+`            selected ``=`` ``"ADRS"`\
 `          ``)``,`\
-`          select ``=`` ``select_spec``(`\
-`            choices ``=`` ``variable_choices``(``data``[[``"ADRS"``]``]``)``,`\
-`            selected ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"AGE"``, ``"AVAL"``, ``"ADY"``)``,`\
+`          ``teal.picks``::`[`variables`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(`\
+`            choices ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"PARAMCD"``, ``"PARAM"``, ``"AVISIT"``)``,`\
 `            multiple ``=`` ``TRUE``,`\
 `            ordered ``=`` ``TRUE`\
-`          ``)`\
+`          ``)``,`\
+`          ``teal.picks``::`[`values`](https://rdrr.io/pkg/teal.picks/man/picks.html)`(``)`\
 `        ``)`\
 `      ``)``,`\
 `      decorators ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`\

@@ -27,18 +27,18 @@ Inside this app 3 datasets will be used
 \
 `data`` ``<-`` ``teal_data``(``)`\
 `data`` ``<-`` `[`within`](https://rdrr.io/r/base/with.html)`(``data``, ``{`\
-`  ``ADSL`` ``<-`` ``teal.data``::`[`rADSL`](https://insightsengineering.github.io/teal.data/latest-tag/reference/random_cdisc_data.html)\
-`  ``ADTTE`` ``<-`` ``teal.data``::`[`rADTTE`](https://insightsengineering.github.io/teal.data/latest-tag/reference/random_cdisc_data.html)\
-`  ``ADLB`` ``<-`` ``teal.data``::`[`rADLB`](https://insightsengineering.github.io/teal.data/latest-tag/reference/random_cdisc_data.html)\
+`  ``ADSL`` ``<-`` ``teal.data``::`[`rADSL`](https://rdrr.io/pkg/teal.data/man/random_cdisc_data.html)\
+`  ``ADTTE`` ``<-`` ``teal.data``::`[`rADTTE`](https://rdrr.io/pkg/teal.data/man/random_cdisc_data.html)\
+`  ``ADLB`` ``<-`` ``teal.data``::`[`rADLB`](https://rdrr.io/pkg/teal.data/man/random_cdisc_data.html)\
 `}``)`\
 `join_keys``(``data``)`` ``<-`` ``default_cdisc_join_keys``[`[`names`](https://rdrr.io/r/base/names.html)`(``data``)``]`
 
 ### 3 - Create an `app` variable
 
 This is the most important section. We will use the
-[`teal::init()`](https://insightsengineering.github.io/teal/latest-tag/reference/init.html)
-function to create an app. The data will be handed over using
-[`teal.data::teal_data()`](https://insightsengineering.github.io/teal.data/latest-tag/reference/teal_data.html).
+[`teal::init()`](https://rdrr.io/pkg/teal/man/init.html) function to
+create an app. The data will be handed over using
+[`teal.data::teal_data()`](https://rdrr.io/pkg/teal.data/man/teal_data.html).
 The app itself will be constructed by multiple calls of
 [`tm_data_table()`](https://insightsengineering.github.io/teal.modules.general/reference/tm_data_table.md)
 using different combinations of data sets.

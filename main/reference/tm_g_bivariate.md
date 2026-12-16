@@ -46,26 +46,26 @@ tm_g_bivariate(
 - x:
 
   (`picks`) Variable specification for the x-axis. Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html).
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html).
   Can be numeric, factor or character. No empty selections are allowed.
 
 - y:
 
   (`picks`) Variable specification for the y-axis. Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html).
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html).
   Can be numeric, factor or character.
 
 - row_facet:
 
   (`picks`) optional, specification of the data variable(s) to use for
   faceting rows. Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html).
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html).
 
 - col_facet:
 
   (`picks`) optional, specification of the data variable(s) to use for
   faceting columns. Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html).
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html).
 
 - facet:
 
@@ -78,21 +78,21 @@ tm_g_bivariate(
   (`picks`) optional, specification of the data variable(s) selected for
   the outline color inside the coloring settings. It will be applied
   when `color_settings` is set to `TRUE`. Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html).
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html).
 
 - fill:
 
   (`picks`) optional, specification of the data variable(s) selected for
   the fill color inside the coloring settings. It will be applied when
   `color_settings` is set to `TRUE`. Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html).
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html).
 
 - size:
 
   (`picks`) optional, specification of the data variable(s) selected for
   the size of `geom_point` plots inside the coloring settings. It will
   be applied when `color_settings` is set to `TRUE`. Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html).
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html).
 
 - use_density:
 
@@ -144,12 +144,12 @@ tm_g_bivariate(
 - ggplot2_args:
 
   (`ggplot2_args`) object created by
-  [`teal.widgets::ggplot2_args()`](https://insightsengineering.github.io/teal.widgets/latest-tag/reference/ggplot2_args.html)
+  [`teal.widgets::ggplot2_args()`](https://rdrr.io/pkg/teal.widgets/man/ggplot2_args.html)
   with settings for the module plot. The argument is merged with options
   variable `teal.ggplot2_args` and default module setup.
 
   For more details see the vignette:
-  [`vignette("custom-ggplot2-arguments", package = "teal.widgets")`](https://insightsengineering.github.io/teal.widgets/latest-tag/articles/custom-ggplot2-arguments.html)
+  [`vignette("custom-ggplot2-arguments", package = "teal.widgets")`](https://cran.rstudio.com/web/packages/teal.widgets/vignettes/custom-ggplot2-arguments.html)
 
 - pre_output:
 
@@ -168,7 +168,7 @@ tm_g_bivariate(
 
   (`list` of `teal_transform_module`) that will be applied to transform
   module's data input. To learn more check
-  [`vignette("transform-input-data", package = "teal")`](https://insightsengineering.github.io/teal/latest-tag/articles/transform-input-data.html).
+  [`vignette("transform-input-data", package = "teal")`](https://cran.rstudio.com/web/packages/teal/vignettes/transform-input-data.html).
 
 - decorators:
 
@@ -213,9 +213,9 @@ For additional details and examples of decorators, refer to the vignette
 [`vignette("decorate-module-output", package = "teal.modules.general")`](https://insightsengineering.github.io/teal.modules.general/articles/decorate-module-output.md).
 
 To learn more please refer to the vignette
-[`vignette("transform-module-output", package = "teal")`](https://insightsengineering.github.io/teal/latest-tag/articles/transform-module-output.html)
+[`vignette("transform-module-output", package = "teal")`](https://cran.rstudio.com/web/packages/teal/vignettes/transform-module-output.html)
 or the
-[`teal::teal_transform_module()`](https://insightsengineering.github.io/teal/latest-tag/reference/teal_transform_module.html)
+[`teal::teal_transform_module()`](https://rdrr.io/pkg/teal/man/teal_transform_module.html)
 documentation.
 
 ## Reporting
@@ -228,7 +228,7 @@ framework.
 
 For more information on reporting in `teal`, see the vignettes:
 
-- [`vignette("reportable-shiny-application", package = "teal.reporter")`](https://insightsengineering.github.io/teal.reporter/latest-tag/articles/reportable-shiny-application.html)
+- [`vignette("reportable-shiny-application", package = "teal.reporter")`](https://cran.rstudio.com/web/packages/teal.reporter/vignettes/reportable-shiny-application.html)
 
 - `vignette("adding-support-for-reporting-to-custom-modules", package = "teal")`
 

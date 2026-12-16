@@ -41,14 +41,14 @@ tm_a_regression(
 
   (`picks`) Specification for regressor variables selection. Created
   using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html),
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html),
   which allows selecting variables to use as regressors in the
   regression model. `teal.picks::variables(multiple = TRUE)` allowed.
 
 - response:
 
   (`picks`) Specification for response variable selection. Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html),
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html),
   which allows selecting a single numeric variable to use as the
   response in the regression model.
   `teal.picks::variables(multiple = TRUE)` not allowed.
@@ -57,7 +57,7 @@ tm_a_regression(
 
   (`picks`) Optional specification for outlier label variable selection.
   Created using
-  [`teal.picks::picks()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html),
+  [`teal.picks::picks()`](https://rdrr.io/pkg/teal.picks/man/picks.html),
   which allows selecting a factor or character variable to label outlier
   points on the plots.
 
@@ -101,7 +101,7 @@ tm_a_regression(
 - ggplot2_args:
 
   (`ggplot2_args`) optional, object created by
-  [`teal.widgets::ggplot2_args()`](https://insightsengineering.github.io/teal.widgets/latest-tag/reference/ggplot2_args.html)
+  [`teal.widgets::ggplot2_args()`](https://rdrr.io/pkg/teal.widgets/man/ggplot2_args.html)
   with settings for all the plots or named list of `ggplot2_args`
   objects for plot-specific settings. The argument is merged with
   options variable `teal.ggplot2_args` and default module setup.
@@ -110,7 +110,7 @@ tm_a_regression(
   `c("default", "Response vs Regressor", "Residuals vs Fitted", "Scale-Location", "Cook's distance", "Residuals vs Leverage", "Cook's dist vs Leverage")`.
 
   For more details see the vignette:
-  [`vignette("custom-ggplot2-arguments", package = "teal.widgets")`](https://insightsengineering.github.io/teal.widgets/latest-tag/articles/custom-ggplot2-arguments.html).
+  [`vignette("custom-ggplot2-arguments", package = "teal.widgets")`](https://cran.rstudio.com/web/packages/teal.widgets/vignettes/custom-ggplot2-arguments.html).
 
 - pre_output:
 
@@ -167,13 +167,13 @@ tm_a_regression(
 
     It takes the form of `c(value, min, max)` and it is passed to the
     `value_min_max` argument in
-    [`teal.widgets::optionalSliderInputValMinMax`](https://insightsengineering.github.io/teal.widgets/latest-tag/reference/optionalSliderInputValMinMax.html).
+    [`teal.widgets::optionalSliderInputValMinMax`](https://rdrr.io/pkg/teal.widgets/man/optionalSliderInputValMinMax.html).
 
 - transformators:
 
   (`list` of `teal_transform_module`) that will be applied to transform
   module's data input. To learn more check
-  [`vignette("transform-input-data", package = "teal")`](https://insightsengineering.github.io/teal/latest-tag/articles/transform-input-data.html).
+  [`vignette("transform-input-data", package = "teal")`](https://cran.rstudio.com/web/packages/teal/vignettes/transform-input-data.html).
 
 - decorators:
 
@@ -214,9 +214,9 @@ For additional details and examples of decorators, refer to the vignette
 [`vignette("decorate-module-output", package = "teal.modules.general")`](https://insightsengineering.github.io/teal.modules.general/articles/decorate-module-output.md).
 
 To learn more please refer to the vignette
-[`vignette("transform-module-output", package = "teal")`](https://insightsengineering.github.io/teal/latest-tag/articles/transform-module-output.html)
+[`vignette("transform-module-output", package = "teal")`](https://cran.rstudio.com/web/packages/teal/vignettes/transform-module-output.html)
 or the
-[`teal::teal_transform_module()`](https://insightsengineering.github.io/teal/latest-tag/reference/teal_transform_module.html)
+[`teal::teal_transform_module()`](https://rdrr.io/pkg/teal/man/teal_transform_module.html)
 documentation.
 
 ## Reporting
@@ -229,7 +229,7 @@ framework.
 
 For more information on reporting in `teal`, see the vignettes:
 
-- [`vignette("reportable-shiny-application", package = "teal.reporter")`](https://insightsengineering.github.io/teal.reporter/latest-tag/articles/reportable-shiny-application.html)
+- [`vignette("reportable-shiny-application", package = "teal.reporter")`](https://cran.rstudio.com/web/packages/teal.reporter/vignettes/reportable-shiny-application.html)
 
 - `vignette("adding-support-for-reporting-to-custom-modules", package = "teal")`
 

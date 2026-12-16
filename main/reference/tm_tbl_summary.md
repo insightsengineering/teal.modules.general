@@ -32,7 +32,7 @@ tm_tbl_summary(
   (`picks` or
   [dplyr::dplyr_tidy_select](https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html))
   When using picks object it should have
-  [`teal.picks::variables()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html)
+  [`teal.picks::variables()`](https://rdrr.io/pkg/teal.picks/man/picks.html)
   to identify a single column from the data.
 
 - include:
@@ -40,7 +40,7 @@ tm_tbl_summary(
   (`picks` or
   [dplyr::dplyr_tidy_select](https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html))
   When using picks object it should have
-  [`teal.picks::variables()`](https://insightsengineering.github.io/teal.picks/latest-tag/reference/picks.html)
+  [`teal.picks::variables()`](https://rdrr.io/pkg/teal.picks/man/picks.html)
   to identify one or more columns from the data.
 
 - dataname:
@@ -66,7 +66,11 @@ tm_tbl_summary(
   : ([`formula-list-selector`](https://www.danieldsjoberg.com/gtsummary/reference/syntax.html))\
     Specifies how summary statistics are rounded. Values may be either
     integer(s) or function(s). If not specified, default formatting is
-    assigned via `assign_summary_digits()`. See below for details.
+    assigned via `assign_summary_digits()`; percentages are formatted
+    with `label_style_percent()` by default. See the 'digits argument'
+    section of
+    [`tbl_summary()`](https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html)
+    for details.
 
   `type`
 
@@ -135,7 +139,7 @@ tm_tbl_summary(
 
   (`list` of `teal_transform_module`) that will be applied to transform
   module's data input. To learn more check
-  [`vignette("transform-input-data", package = "teal")`](https://insightsengineering.github.io/teal/latest-tag/articles/transform-input-data.html).
+  [`vignette("transform-input-data", package = "teal")`](https://cran.rstudio.com/web/packages/teal/vignettes/transform-input-data.html).
 
 - decorators:
 
@@ -172,9 +176,9 @@ For additional details and examples of decorators, refer to the vignette
 [`vignette("decorate-module-output", package = "teal.modules.general")`](https://insightsengineering.github.io/teal.modules.general/articles/decorate-module-output.md).
 
 To learn more please refer to the vignette
-[`vignette("transform-module-output", package = "teal")`](https://insightsengineering.github.io/teal/latest-tag/articles/transform-module-output.html)
+[`vignette("transform-module-output", package = "teal")`](https://cran.rstudio.com/web/packages/teal/vignettes/transform-module-output.html)
 or the
-[`teal::teal_transform_module()`](https://insightsengineering.github.io/teal/latest-tag/reference/teal_transform_module.html)
+[`teal::teal_transform_module()`](https://rdrr.io/pkg/teal/man/teal_transform_module.html)
 documentation.
 
 ## statistic argument
@@ -198,8 +202,13 @@ display: `{n}` (frequency), `{N}` (denominator), `{p}` (percent).
 For continuous variables, **any univariate function may be used**. The
 most commonly used functions are `{median}`, `{mean}`, `{sd}`, `{min}`,
 and `{max}`. Additionally, `{p##}` is available for percentiles, where
-`##` is an integer from 0 to 100. For example,
-`p25: quantile(probs=0.25, type=2)`.
+`##` is an integer from 0 to 100. Percentiles are calculated with
+`stats::quantile(x, probs = ##/100, type = 2)`, e.g. `{p25}` is
+`quantile(x, probs = 0.25, type = 2)`. The type 2 definition is the
+inverse of the empirical distribution function with averaging at
+discontinuities (the default definition in SAS). See the
+[FAQ](https://www.danieldsjoberg.com/gtsummary/articles/gallery.html#quantiles)
+for details and how to use another definition.
 
 When the summary type is `"continuous2"`, pass a vector of statistics.
 Each element of the vector will result in a separate row in the summary
@@ -231,8 +240,23 @@ presented. For example, if the statistic is `"{mean} ({sd})"`, it is
 equivalent to pass `1`, `c(1, 1)`, `label_style_number(digits=1)`, and
 `list(label_style_number(digits=1), label_style_number(digits=1))`.
 
+Percentages are formatted with `label_style_percent()` by default. When
+an integer is passed for a percentage, the percentage is formatted with
+`label_style_number(digits = <integer>, scale = 100)`.
+
 Named lists are also accepted to change the default formatting for a
-single statistic, e.g. `list(sd = label_style_number(digits=1))`.
+single statistic, e.g. `list(sd = label_style_number(digits=1))`. The
+names may be any statistic shown in the table, including the statistics
+on the missing row, e.g. `list(p_miss = 2)`.
+
+Named and unnamed values may be combined: the unnamed values are first
+assigned to the statistics in the order they appear (recycling as
+needed), and the named values then update the formatting of the named
+statistics. For example, with
+`statistic = age ~ "{median} ({p25}, {p75})"` and
+`missing_stat = "{N_miss} ({p_miss}%)"`, passing
+`digits = age ~ list(2, p_miss = 2)` rounds the median and IQR to two
+decimal places and the percent missing to two decimal places.
 
 ## type and value arguments
 
@@ -267,7 +291,7 @@ framework.
 
 For more information on reporting in `teal`, see the vignettes:
 
-- [`vignette("reportable-shiny-application", package = "teal.reporter")`](https://insightsengineering.github.io/teal.reporter/latest-tag/articles/reportable-shiny-application.html)
+- [`vignette("reportable-shiny-application", package = "teal.reporter")`](https://cran.rstudio.com/web/packages/teal.reporter/vignettes/reportable-shiny-application.html)
 
 - `vignette("adding-support-for-reporting-to-custom-modules", package = "teal")`
 

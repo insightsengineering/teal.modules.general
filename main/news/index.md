@@ -1,9 +1,12 @@
 # Changelog
 
-## teal.modules.general 0.9.0.9001
+## teal.modules.general 0.9.0.9002
 
 #### Bug fixes
 
+- Fixed dataset tabs in multiple `tm_data_table` modules sharing the
+  wrong cached UI.
+  ([\#1024](https://github.com/insightsengineering/teal.modules.general/issues/1024))
 - Fixed `tm_missing_data` failing with `dplyr (>= 1.1.0)` when grouping
   by subject, which raised a “must be size 1” error
   ([\#1013](https://github.com/insightsengineering/teal.modules.general/issues/1013)).
@@ -220,9 +223,8 @@ CRAN release: 2024-03-05
 #### Enhancements
 
 - Updated the package docs and vignettes with the new way of specifying
-  data for
-  [`teal::init()`](https://insightsengineering.github.io/teal/latest-tag/reference/init.html).
-  The `data` argument will accept a `teal_data` object.
+  data for [`teal::init()`](https://rdrr.io/pkg/teal/man/init.html). The
+  `data` argument will accept a `teal_data` object.
 
 #### Bug fixes
 
@@ -347,7 +349,7 @@ CRAN release: 2024-03-05
 
 - Removed unneeded `n` row in `tm_t_crosstable`.
 - Replaced calls to `teal::root_modules` with
-  [`teal::modules`](https://insightsengineering.github.io/teal/latest-tag/reference/teal_modules.html)
+  [`teal::modules`](https://rdrr.io/pkg/teal/man/teal_modules.html)
   following deprecation of `teal::root_modules`.
 - Adjusted package imports to take into account changes to the `teal`
   framework.
@@ -373,7 +375,7 @@ CRAN release: 2024-03-05
 - Updated `tm_outliers`, `tm_g_scatterplotmatrix`, `tm_g_association`,
   and `tm_t_crosstable` modules to adopt the new
   `teal.transform::data_merge_srv` and
-  [`teal.transform::data_extract_multiple_srv`](https://insightsengineering.github.io/teal.transform/latest-tag/reference/data_extract_multiple_srv.html)
+  [`teal.transform::data_extract_multiple_srv`](https://rdrr.io/pkg/teal.transform/man/data_extract_multiple_srv.html)
   modules.
 - Distinguished bars representing `NA` in plot depicting counts of
   `tm_variable_browser` with a different color fill.
@@ -410,7 +412,7 @@ CRAN release: 2024-03-05
   calls in all modules.
 - Refactored the defunct `teal.devel::data_extract_input` into its
   replacement
-  [`teal.transform::data_extract_ui`](https://insightsengineering.github.io/teal.transform/latest-tag/reference/data_extract_ui.html).
+  [`teal.transform::data_extract_ui`](https://rdrr.io/pkg/teal.transform/man/data_extract_ui.html).
 - Updated `teal.transform::data_merge_srv` to use
   [`dplyr::inner_join`](https://dplyr.tidyverse.org/reference/mutate-joins.html)
   instead of

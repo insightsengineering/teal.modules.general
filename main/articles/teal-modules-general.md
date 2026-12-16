@@ -17,9 +17,9 @@ conjunction with modules from `teal.modules.clinical` and / or other
 The concepts presented here require knowledge about the core features of
 `teal`, specifically on how to launch a `teal` application and how to
 pass data into it. Therefore, it is highly recommended to refer to the
-[`README`](https://insightsengineering.github.io/teal/index.html) file
-and the introductory
-[vignette](https://insightsengineering.github.io/teal/latest-tag/articles/getting-started-with-teal.html)
+[`README`](https://pharmaverse.github.io/teal/index.html) file and the
+introductory
+[vignette](https://pharmaverse.github.io/teal/latest-tag/articles/getting-started-with-teal.html)
 of the `teal` package.
 
 See also `teal.modules.clinical`’s
@@ -54,15 +54,15 @@ module:
 `# teal_data object`\
 `data`` ``<-`` ``teal_data``(``)`\
 `data`` ``<-`` `[`within`](https://rdrr.io/r/base/with.html)`(``data``, ``{`\
-`  ``ADSL`` ``<-`` ``teal.data``::`[`rADSL`](https://insightsengineering.github.io/teal.data/latest-tag/reference/random_cdisc_data.html)\
-`  ``ADTTE`` ``<-`` ``teal.data``::`[`rADTTE`](https://insightsengineering.github.io/teal.data/latest-tag/reference/random_cdisc_data.html)\
+`  ``ADSL`` ``<-`` ``teal.data``::`[`rADSL`](https://rdrr.io/pkg/teal.data/man/random_cdisc_data.html)\
+`  ``ADTTE`` ``<-`` ``teal.data``::`[`rADTTE`](https://rdrr.io/pkg/teal.data/man/random_cdisc_data.html)\
 `}``)`\
 `join_keys``(``data``)`` ``<-`` ``default_cdisc_join_keys``[`[`names`](https://rdrr.io/r/base/names.html)`(``data``)``]`\
 \
 `# tm_variable_browser module`\
 `tm_variable_browser_module`` ``<-`` `[`tm_variable_browser`](https://insightsengineering.github.io/teal.modules.general/reference/tm_variable_browser.md)`(`\
 `  label ``=`` ``"Variable browser"``,`\
-`  ggplot2_args ``=`` `[`ggplot2_args`](https://insightsengineering.github.io/teal.widgets/latest-tag/reference/ggplot2_args.html)`(`\
+`  ggplot2_args ``=`` `[`ggplot2_args`](https://rdrr.io/pkg/teal.widgets/man/ggplot2_args.html)`(`\
 `    labs ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``subtitle ``=`` ``"Plot generated by Variable Browser Module"``)`\
 `  ``)`\
 `)`\
@@ -102,8 +102,8 @@ Following this, we set the `datanames` and `join_keys`.
 \
 `data`` ``<-`` ``teal_data``(``)`\
 `data`` ``<-`` `[`within`](https://rdrr.io/r/base/with.html)`(``data``, ``{`\
-`  ``ADSL`` ``<-`` ``teal.data``::`[`rADSL`](https://insightsengineering.github.io/teal.data/latest-tag/reference/random_cdisc_data.html)\
-`  ``ADTTE`` ``<-`` ``teal.data``::`[`rADTTE`](https://insightsengineering.github.io/teal.data/latest-tag/reference/random_cdisc_data.html)\
+`  ``ADSL`` ``<-`` ``teal.data``::`[`rADSL`](https://rdrr.io/pkg/teal.data/man/random_cdisc_data.html)\
+`  ``ADTTE`` ``<-`` ``teal.data``::`[`rADTTE`](https://rdrr.io/pkg/teal.data/man/random_cdisc_data.html)\
 `}``)`\
 `join_keys``(``data``)`` ``<-`` ``default_cdisc_join_keys``[`[`names`](https://rdrr.io/r/base/names.html)`(``data``)``]`
 
@@ -120,7 +120,7 @@ the `ui` and `server` component to initialize the `teal` app.
 `  label ``=`` ``"Variable browser"``,`\
 `  ``# this argument takes a set of arguments to pass to ggplot2.`\
 `  ``` # the arguments must have the same names as its ggplot2 counterpart, e.g. `subtitle` ``\
-`  ggplot2_args ``=`` `[`ggplot2_args`](https://insightsengineering.github.io/teal.widgets/latest-tag/reference/ggplot2_args.html)`(`\
+`  ggplot2_args ``=`` `[`ggplot2_args`](https://rdrr.io/pkg/teal.widgets/man/ggplot2_args.html)`(`\
 `    labs ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``subtitle ``=`` ``"Plot generated by Variable Browser Module"``)`\
 `  ``)`\
 `)`\

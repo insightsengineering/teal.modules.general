@@ -30,22 +30,22 @@ to avoid repetition by using `inheritParams`.
 - ggplot2_args:
 
   (`ggplot2_args`) object created by
-  [`teal.widgets::ggplot2_args()`](https://insightsengineering.github.io/teal.widgets/latest-tag/reference/ggplot2_args.html)
+  [`teal.widgets::ggplot2_args()`](https://rdrr.io/pkg/teal.widgets/man/ggplot2_args.html)
   with settings for the module plot. The argument is merged with options
   variable `teal.ggplot2_args` and default module setup.
 
   For more details see the vignette:
-  [`vignette("custom-ggplot2-arguments", package = "teal.widgets")`](https://insightsengineering.github.io/teal.widgets/latest-tag/articles/custom-ggplot2-arguments.html)
+  [`vignette("custom-ggplot2-arguments", package = "teal.widgets")`](https://cran.rstudio.com/web/packages/teal.widgets/vignettes/custom-ggplot2-arguments.html)
 
 - basic_table_args:
 
   (`basic_table_args`) object created by
-  [`teal.widgets::basic_table_args()`](https://insightsengineering.github.io/teal.widgets/latest-tag/reference/basic_table_args.html)
+  [`teal.widgets::basic_table_args()`](https://rdrr.io/pkg/teal.widgets/man/basic_table_args.html)
   with settings for the module table. The argument is merged with
   options variable `teal.basic_table_args` and default module setup.
 
   For more details see the vignette:
-  [`vignette("custom-basic-table-arguments", package = "teal.widgets")`](https://insightsengineering.github.io/teal.widgets/latest-tag/articles/custom-basic-table-arguments.html)
+  [`vignette("custom-basic-table-arguments", package = "teal.widgets")`](https://cran.rstudio.com/web/packages/teal.widgets/vignettes/custom-basic-table-arguments.html)
 
 - pre_output:
 
@@ -94,8 +94,8 @@ to avoid repetition by using `inheritParams`.
   `table_datanames` will be pulled from `data` so it is important that
   data actually contains these datasets. Please be aware that table
   datasets must be linked with `plot_dataname` by the relevant
-  [`join_keys()`](https://insightsengineering.github.io/teal.data/latest-tag/reference/join_keys.html).
-  See section "Decorating Module" below for more details.
+  [`join_keys()`](https://rdrr.io/pkg/teal.data/man/join_keys.html). See
+  section "Decorating Module" below for more details.
 
 ## Value
 
