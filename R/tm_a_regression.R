@@ -549,7 +549,6 @@ srv_a_regression.default <- function(id,
         })) %>%
         teal.code::eval_code(quote({
           fit_summary <- summary(fit)
-          fit_summary
         }))
       teal.reporter::teal_card(anl_fit) <- c(teal.reporter::teal_card(anl_fit), "### Plot")
       anl_fit

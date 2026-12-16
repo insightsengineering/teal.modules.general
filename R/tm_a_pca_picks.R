@@ -341,14 +341,12 @@ srv_a_pca.picks <- function(id, data, dat, plot_height, plot_width, ggplot2_args
 
       qenv <- within(qenv, {
         tbl_importance <- dplyr::as_tibble(pca$importance, rownames = "Metric")
-        tbl_importance
       })
 
       teal.reporter::teal_card(qenv) <- c(teal.reporter::teal_card(qenv), "## Eigenvectors Table")
 
       within(qenv, {
         tbl_eigenvector <- dplyr::as_tibble(pca$rotation, rownames = "Variable")
-        tbl_eigenvector
       })
     })
 
