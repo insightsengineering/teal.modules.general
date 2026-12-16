@@ -1,33 +1,39 @@
 describe("input validation test for module tm_outliers.picks", {
   it("returns a warning if argument has not the expected attribute", {
-    expect_warning({
+    expect_warning(
+      {
         tm_outliers(
-       outlier_var = teal.picks::picks(
-         datasets("CO2", "CO2"),
-         teal.picks::variables(c("conc", "uptake"), "uptake", multiple = TRUE)
-       ),
-       categorical_var = teal.picks::picks(
-         datasets("CO2", "CO2"),
-         teal.picks::variables(c("Plant", "Type", "Treatment"), "Plant")
-       )
-     )
-    }, "accepts only a single variable selection")
+          outlier_var = teal.picks::picks(
+            datasets("CO2", "CO2"),
+            teal.picks::variables(c("conc", "uptake"), "uptake", multiple = TRUE)
+          ),
+          categorical_var = teal.picks::picks(
+            datasets("CO2", "CO2"),
+            teal.picks::variables(c("Plant", "Type", "Treatment"), "Plant")
+          )
+        )
+      },
+      "accepts only a single variable selection"
+    )
   })
 
   it("throws an error if label is not of the expected type", {
-    expect_error({
-      tm_outliers(
-        outlier_var = teal.picks::picks(
-         datasets("CO2", "CO2"),
-         teal.picks::variables(c("conc", "uptake"), "uptake", multiple = TRUE)
-       ),
-       categorical_var = teal.picks::picks(
-         datasets("CO2", "CO2"),
-         teal.picks::variables(c("Plant", "Type", "Treatment"), "Plant")
-       ),
-       label = -1
-      )
-    }, "Assertion on 'label' failed")
+    expect_error(
+      {
+        tm_outliers(
+          outlier_var = teal.picks::picks(
+            datasets("CO2", "CO2"),
+            teal.picks::variables(c("conc", "uptake"), "uptake", multiple = TRUE)
+          ),
+          categorical_var = teal.picks::picks(
+            datasets("CO2", "CO2"),
+            teal.picks::variables(c("Plant", "Type", "Treatment"), "Plant")
+          ),
+          label = -1
+        )
+      },
+      "Assertion on 'label' failed"
+    )
   })
 
   it("throws an error if outlier_var is not of the expected type", {
