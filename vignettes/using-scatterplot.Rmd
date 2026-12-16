@@ -281,8 +281,7 @@ mod6 <- tm_g_scatterplot(
       selected = "AVAL",
       multiple = TRUE,
       fixed = TRUE
-    ),
-    teal.picks::values()
+    )
   ),
   y = teal.picks::picks(
     teal.picks::datasets(
@@ -294,8 +293,7 @@ mod6 <- tm_g_scatterplot(
       selected = "AVAL",
       multiple = TRUE,
       fixed = TRUE
-    ),
-    teal.picks::values()
+    )
   ),
   color_by = teal.picks::picks(
     teal.picks::datasets(
