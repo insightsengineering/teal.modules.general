@@ -187,7 +187,7 @@ describe("testServer for tm_outliers_picks", {
     )
   })
 
-    it("returns output with valid inputs", {
+  it("returns output with valid inputs", {
     mod <- tm_outliers(
       outlier_var = teal.picks::picks(
         teal.picks::datasets("ADSL", "ADSL"),
