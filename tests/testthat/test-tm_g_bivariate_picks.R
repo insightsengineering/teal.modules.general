@@ -60,6 +60,12 @@ testthat::describe("tm_g_bivariate module creation", {
 
     testthat::expect_true(attr(mod, "teal_bookmarkable"))
   })
+
+  it("creates a valid ui", {
+    mod <- tm_g_bivariate()
+    ui <- do.call(mod$ui, c(id = "test", mod$ui_args))
+    expect_s3_class(ui, "shiny.tag.list")
+  })
 })
 
 testthat::describe("tm_g_bivariate argument validation", {
@@ -798,6 +804,54 @@ testthat::describe("tm_g_bivariate module server behavior", {
           "fixed_size" = 2,
           "add_lines" = TRUE,
           "facetting" = FALSE
+        )
+        testthat::expect_s4_class(validated_q(), "teal_data")
+        testthat::expect_s4_class(output_q(), "teal_data")
+        testthat::expect_s3_class(plot_r(), "ggplot")
+      }
+    )
+  })
+
+  it("server function handles faceting", {
+    data <- create_test_data(data.frame(
+      x_var = 1:30,
+      y_var = 1:30 + rnorm(30),
+      cat_var = factor(rep(c("A", "B"), 15))
+    ))
+
+    mod <- create_bivariate_module(
+      data = data,
+      x_vars = c("x_var", "y_var"),
+      y_vars = c("x_var", "y_var"),
+      x_selected = "x_var",
+      y_selected = "y_var",
+      row_facet = teal.picks::picks(
+        teal.picks::datasets("test_data", "test_data"),
+        teal.picks::variables("cat_var", "cat_var")
+      ),
+      col_facet = NULL,
+      facet = TRUE
+    )
+
+    shiny::testServer(
+      mod$server,
+      args = c(
+        list(id = "test", data = data),
+        mod$server_args
+      ),
+      expr = {
+        .change_selectors(selectors, x = "x_var", y = "y_var", row_facet = "cat_var")
+        session$setInputs(
+          "use_density" = "frequency",
+          "rotate_xaxis_labels" = FALSE,
+          "swap_axes" = FALSE,
+          "ggtheme" = "gray",
+          "alpha" = 0.5,
+          "fixed_size" = 2,
+          "add_lines" = FALSE,
+          "facetting" = TRUE,
+          "free_x_scales" = FALSE,
+          "free_y_scales" = FALSE
         )
         testthat::expect_s4_class(validated_q(), "teal_data")
         testthat::expect_s4_class(output_q(), "teal_data")
