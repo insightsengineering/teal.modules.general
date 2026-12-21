@@ -582,7 +582,7 @@ srv_g_distribution.picks <- function(id,
         obj <- req(data())
         bins <- req(input$bins)
         statistic <- if (req(input$statistic) == "Density") "density" else "count"
-        logger::log_debug(".srv_hist@1 Recalculating Histogram")
+        teal.logger::log_debug(".srv_hist@1 Recalculating Histogram")
         add_density <- input$add_density
         d_var <- variables()$dist_var
         s_var <- variables()$strata_var
@@ -749,7 +749,7 @@ srv_g_distribution.picks <- function(id,
       },
       {
         req(data(), variables(), ggtheme(), t_dist())
-        logger::log_debug(".srv_qq@1 Recalculating QQ Plot...")
+        teal.logger::log_debug(".srv_qq@1 Recalculating QQ Plot...")
         obj <- data()
         d_var <- variables()$dist_var
         s_var <- variables()$strata_var

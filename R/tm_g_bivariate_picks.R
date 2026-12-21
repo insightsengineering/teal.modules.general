@@ -358,7 +358,7 @@ srv_g_bivariate.picks <- function(id,
 
     output_q <- reactive(label = "make bivariateplot", {
       req(merged$data())
-      logger::log_debug("Plotting bivariate")
+      teal.logger::log_debug("Plotting bivariate")
       anl <- merged$data()[["anl"]]
       teal::validate_has_data(anl, 3)
 

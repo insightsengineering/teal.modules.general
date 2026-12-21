@@ -247,7 +247,7 @@ srv_rmarkdown <- function(id, data, rmd_content, allow_download, extra_transform
     # Can only clean on sessionEnded as temporary files are needed for the reporter
     # during session
     onSessionEnded(function() {
-      logger::log_debug("srv_rmarkdown: cleaning up temporary folders.", namespace = "teal.modules.general")
+      teal.logger::log_debug("srv_rmarkdown: cleaning up temporary folders.", namespace = "teal.modules.general")
       lapply(shiny::isolate(clean_up_r()), function(f) f())
     }, session)
 

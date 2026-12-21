@@ -385,7 +385,7 @@ srv_a_pca.picks <- function(id, data, dat, plot_height, plot_width, ggplot2_args
     })
 
     plot_elbow <- function(base_q) {
-      logger::log_debug("srv_a_pca recalculate plot_elbow")
+      teal.logger::log_debug("srv_a_pca recalculate plot_elbow")
       ggtheme <- input$ggtheme
       rotate_xaxis_labels <- input$rotate_xaxis_labels
       font_size <- input$font_size
@@ -459,7 +459,7 @@ srv_a_pca.picks <- function(id, data, dat, plot_height, plot_width, ggplot2_args
     }
 
     plot_circle <- function(base_q) {
-      logger::log_debug("srv_a_pca recalculate plot_circle")
+      teal.logger::log_debug("srv_a_pca recalculate plot_circle")
       validate_xy_axis()
       validate_input(
         "variables",
@@ -538,7 +538,7 @@ srv_a_pca.picks <- function(id, data, dat, plot_height, plot_width, ggplot2_args
     }
 
     plot_biplot <- function(base_q) {
-      logger::log_debug("srv_a_pca recalculate plot_biplot")
+      teal.logger::log_debug("srv_a_pca recalculate plot_biplot")
       validate_xy_axis()
       validate_input(
         "response",
@@ -760,7 +760,7 @@ srv_a_pca.picks <- function(id, data, dat, plot_height, plot_width, ggplot2_args
     }
 
     plot_eigenvector <- function(base_q) {
-      logger::log_debug("srv_a_pca recalculate plot_eigenvector")
+      teal.logger::log_debug("srv_a_pca recalculate plot_eigenvector")
       validate_input(
         "pc",
         condition = length(input$pc) > 0,
@@ -902,7 +902,7 @@ srv_a_pca.picks <- function(id, data, dat, plot_height, plot_width, ggplot2_args
     output$tbl_importance <- renderTable(
       expr = {
         req("importance" %in% input$tables_display, computation())
-        logger::log_debug("srv_a_pca rerender tbl_importance")
+        teal.logger::log_debug("srv_a_pca rerender tbl_importance")
         computation()[["tbl_importance"]]
       },
       bordered = TRUE,
@@ -913,7 +913,7 @@ srv_a_pca.picks <- function(id, data, dat, plot_height, plot_width, ggplot2_args
     output$tbl_eigenvector <- renderTable(
       expr = {
         req("eigenvector" %in% input$tables_display, req(computation()))
-        logger::log_debug("srv_a_pca rerender tbl_eigenvector")
+        teal.logger::log_debug("srv_a_pca rerender tbl_eigenvector")
         computation()[["tbl_eigenvector"]]
       },
       bordered = TRUE,

@@ -186,7 +186,7 @@ srv_g_association.picks <- function(id,
 
     output_q <- reactive({
       req(merged$data())
-      logger::log_debug("srv_g_association@1 recalculating a plot")
+      teal.logger::log_debug("srv_g_association@1 recalculating a plot")
       anl <- merged$data()[["anl"]]
       ref_name <- merged$variables()$ref
       vars_names <- merged$variables()$vars
