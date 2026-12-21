@@ -62,6 +62,16 @@ testthat::describe("tm_g_response module creation", {
 
     testthat::expect_true(attr(mod, "teal_bookmarkable"))
   })
+
+  it("creates a valid ui", {
+    mod <- tm_g_response(
+      response = mock_data_extract_spec(select_multiple = FALSE),
+      x = mock_data_extract_spec(select_multiple = FALSE)
+    )
+    ui <- do.call(mod$ui, c(id = "test", mod$ui_args))
+
+    testthat::expect_s3_class(ui, "shiny.tag.list")
+  })
 })
 
 testthat::describe("tm_g_response input validation", {

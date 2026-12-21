@@ -52,6 +52,16 @@ testthat::describe("tm_g_association module creation", {
 
     testthat::expect_true(attr(mod, "teal_bookmarkable"))
   })
+
+  it("creates a valid ui", {
+    mod <- tm_g_association(
+      ref = mock_data_extract_spec(select_multiple = FALSE),
+      vars = mock_data_extract_spec(select_multiple = TRUE)
+    )
+    ui <- do.call(mod$ui, c(id = "test", mod$ui_args))
+
+    testthat::expect_s3_class(ui, "shiny.tag.list")
+  })
 })
 
 testthat::describe("tm_g_association input validation", {
