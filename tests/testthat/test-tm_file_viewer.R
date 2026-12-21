@@ -323,6 +323,165 @@ testthat::describe("tm_file_viewer server file selection and display", {
       }
     )
   })
+
+  it("displays a selected text file", {
+    test_path <- system.file("sample_files/sample_file.txt", package = "teal.modules.general")
+    selected_tree <- list(
+      txt = structure(test_path, ancestry = test_path, sticon = "file", stselected = TRUE)
+    )
+    mod <- tm_file_viewer(input_path = list(txt = test_path))
+
+    shiny::testServer(
+      app = mod$server,
+      args = c(list(id = "test"), mod$server_args),
+      expr = {
+        session$setInputs(tree = selected_tree)
+
+        testthat::expect_match(as.character(output$output$html), "<pre>", fixed = TRUE)
+        testthat::expect_match(as.character(output$output$html), "TEST text FILE", fixed = TRUE)
+      }
+    )
+  })
+
+  it("displays a selected image file", {
+    test_path <- system.file("sample_files/sample_file.png", package = "teal.modules.general")
+    selected_tree <- list(
+      png = structure(test_path, ancestry = test_path, sticon = "file", stselected = TRUE)
+    )
+    mod <- tm_file_viewer(input_path = list(png = test_path))
+
+    shiny::testServer(
+      app = mod$server,
+      args = c(list(id = "test"), mod$server_args),
+      expr = {
+        session$setInputs(tree = selected_tree)
+
+        testthat::expect_match(as.character(output$output$html), "<img", fixed = TRUE)
+        testthat::expect_match(as.character(output$output$html), "file does not exist", fixed = TRUE)
+      }
+    )
+  })
+
+  it("displays a selected PDF file", {
+    test_path <- tempfile(fileext = ".pdf")
+    writeLines("%PDF-1.4", test_path)
+    on.exit(unlink(test_path))
+    selected_tree <- list(
+      pdf = structure(test_path, ancestry = test_path, sticon = "file", stselected = TRUE)
+    )
+    mod <- tm_file_viewer(input_path = list(pdf = test_path))
+
+    shiny::testServer(
+      app = mod$server,
+      args = c(list(id = "test"), mod$server_args),
+      expr = {
+        session$setInputs(tree = selected_tree)
+
+        testthat::expect_match(as.character(output$output$html), "<embed", fixed = TRUE)
+        testthat::expect_match(as.character(output$output$html), ".pdf", fixed = TRUE)
+      }
+    )
+  })
+
+  it("shows a message for an unsupported selected file", {
+    test_path <- tempfile(fileext = ".unsupported")
+    writeBin(as.raw(c(65, 0, 66, 10)), test_path)
+    on.exit(unlink(test_path))
+    selected_tree <- list(
+      unsupported = structure(test_path, ancestry = test_path, sticon = "file", stselected = TRUE)
+    )
+    mod <- tm_file_viewer(input_path = list(unsupported = test_path))
+
+    shiny::testServer(
+      app = mod$server,
+      args = c(list(id = "test"), mod$server_args),
+      expr = {
+        session$setInputs(tree = selected_tree)
+
+        testthat::expect_match(
+          as.character(output$output$html),
+          "Please select a supported format.",
+          fixed = TRUE
+        )
+      }
+    )
+  })
+
+  it("resolves a selected file nested under a directory", {
+    test_path <- system.file("sample_files/sample_file.txt", package = "teal.modules.general")
+    selected_tree <- list(
+      folder = list(
+        txt = structure(test_path, ancestry = test_path, sticon = "file", stselected = TRUE)
+      )
+    )
+    mod <- tm_file_viewer(
+      input_path = list(folder = system.file("sample_files", package = "teal.modules.general"))
+    )
+
+    shiny::testServer(
+      app = mod$server,
+      args = c(list(id = "test"), mod$server_args),
+      expr = {
+        session$setInputs(tree = selected_tree)
+
+        testthat::expect_match(as.character(output$output$html), "TEST text FILE", fixed = TRUE)
+      }
+    )
+  })
+
+  it("resolves a selected file from an unnamed input path", {
+    test_path <- system.file("sample_files/sample_file.txt", package = "teal.modules.general")
+    selected_tree <- setNames(
+      list(structure(test_path, ancestry = test_path, sticon = "file", stselected = TRUE)),
+      test_path
+    )
+    mod <- tm_file_viewer(input_path = list(test_path))
+
+    shiny::testServer(
+      app = mod$server,
+      args = c(list(id = "test"), mod$server_args),
+      expr = {
+        session$setInputs(tree = selected_tree)
+
+        testthat::expect_match(as.character(output$output$html), "TEST text FILE", fixed = TRUE)
+      }
+    )
+  })
+
+  it("requires a file when a directory is selected", {
+    test_path <- system.file("sample_files", package = "teal.modules.general")
+    selected_tree <- list(
+      folder = structure(
+        list(child = structure("child", stselected = FALSE)),
+        ancestry = test_path,
+        stselected = TRUE
+      )
+    )
+    mod <- tm_file_viewer(input_path = list(folder = test_path))
+
+    shiny::testServer(
+      app = mod$server,
+      args = c(list(id = "test"), mod$server_args),
+      expr = {
+        session$setInputs(tree = selected_tree)
+
+        testthat::expect_error(output$output, "Please select a single file.")
+      }
+    )
+  })
+
+  it("cleans up resources when the session closes", {
+    test_path <- system.file("sample_files/sample_file.txt", package = "teal.modules.general")
+    mod <- tm_file_viewer(input_path = list(txt = test_path))
+
+    shiny::testServer(
+      app = mod$server,
+      args = c(list(id = "test"), mod$server_args),
+      expr = {
+        testthat::expect_no_error(session$close())
+      }
+    )
+  })
 })
 
 testthat::describe("tm_file_viewer tree structure", {
