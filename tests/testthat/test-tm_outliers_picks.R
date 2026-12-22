@@ -186,4 +186,112 @@ describe("testServer for tm_outliers_picks", {
       }
     )
   })
+
+  it("returns output with valid inputs", {
+    mod <- tm_outliers(
+      outlier_var = teal.picks::picks(
+        teal.picks::datasets("ADSL", "ADSL"),
+        teal.picks::variables(c("AGE", "BMRKR1"), "AGE")
+      ),
+      categorical_var = teal.picks::picks(
+        teal.picks::datasets("ADSL", "ADSL"),
+        teal.picks::variables(c("SEX", "RACE"), "SEX")
+      )
+    )
+
+    shiny::testServer(
+      mod$server,
+      args = c(
+        mod$server_args,
+        id = "test",
+        data = shiny::reactive(data)
+      ),
+      expr = {
+        session$setInputs(
+          "method" = "IQR",
+          "iqr_slider" = 1.5,
+          "boxplot_alts" = "Box plot",
+          "tabs" = "Boxplot",
+          "split_outliers" = FALSE,
+          "order_by_outlier" = FALSE,
+          "ggtheme" = "gray"
+        )
+        session$flushReact()
+        result <- validated_q()
+        expect_s4_class(result, "teal_data")
+        expect_true("ADSL" %in% names(result))
+      }
+    )
+  })
+
+  it("returns output with null categorical var", {
+    mod <- tm_outliers(
+      outlier_var = teal.picks::picks(
+        teal.picks::datasets("ADSL", "ADSL"),
+        teal.picks::variables(c("AGE", "BMRKR1"), "AGE")
+      ),
+      categorical_var = NULL
+    )
+
+    shiny::testServer(
+      mod$server,
+      args = c(
+        mod$server_args,
+        id = "test",
+        data = shiny::reactive(data)
+      ),
+      expr = {
+        session$setInputs(
+          "method" = "Z-score",
+          "zscore_slider" = 1.5,
+          "boxplot_alts" = "Box plot",
+          "tabs" = "Boxplot",
+          "split_outliers" = FALSE,
+          "order_by_outlier" = FALSE,
+          "ggtheme" = "gray"
+        )
+        session$flushReact()
+        result <- validated_q()
+        expect_s4_class(result, "teal_data")
+        expect_true("ADSL" %in% names(result))
+      }
+    )
+  })
+
+  it("returns output ordering by outliers with Percentile Method", {
+    mod <- tm_outliers(
+      outlier_var = teal.picks::picks(
+        teal.picks::datasets("ADSL", "ADSL"),
+        teal.picks::variables(c("AGE", "BMRKR1"), "AGE")
+      ),
+      categorical_var = teal.picks::picks(
+        teal.picks::datasets("ADSL", "ADSL"),
+        teal.picks::variables(c("SEX", "RACE"), "SEX")
+      )
+    )
+
+    shiny::testServer(
+      mod$server,
+      args = c(
+        mod$server_args,
+        id = "test",
+        data = shiny::reactive(data)
+      ),
+      expr = {
+        session$setInputs(
+          "method" = "Percentile",
+          "percentile_slider" = 0.01,
+          "boxplot_alts" = "Box plot",
+          "tabs" = "Boxplot",
+          "split_outliers" = FALSE,
+          "order_by_outlier" = TRUE,
+          "ggtheme" = "gray"
+        )
+        session$flushReact()
+        result <- validated_q()
+        expect_s4_class(result, "teal_data")
+        expect_true("ADSL" %in% names(result))
+      }
+    )
+  })
 })

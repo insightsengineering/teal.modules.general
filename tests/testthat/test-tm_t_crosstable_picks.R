@@ -40,6 +40,16 @@ testthat::describe("tm_t_crosstable module creation", {
 
     testthat::expect_true(attr(mod, "teal_bookmarkable"))
   })
+
+  it("creates a valid ui", {
+    mod <- tm_t_crosstable(
+      x = mock_teal_picks(select_multiple = TRUE),
+      y = mock_teal_picks(select_multiple = FALSE)
+    )
+    ui <- do.call(mod$ui, c(id = "test", mod$ui_args))
+
+    expect_s3_class(ui, "shiny.tag.list")
+  })
 })
 
 testthat::describe("tm_t_crosstable input validation", {

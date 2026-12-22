@@ -28,6 +28,13 @@ testthat::describe("tm_missing_data module creation", {
     )
   })
 
+  it("creates a valid ui", {
+    mod <- tm_missing_data()
+    ui <- do.call(mod$ui, c(id = "test", mod$ui_args))
+
+    expect_s3_class(ui, "shiny.tag.list")
+  })
+
   it("creates a teal_module object with pre_output", {
     pre_output <- shiny::actionButton("pre_output", "My pre output")
     default_mod <- tm_missing_data(
