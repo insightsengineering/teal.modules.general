@@ -58,7 +58,7 @@ testthat::describe("tm_g_scatterplotmatrix module creation", {
     )
     ui <- do.call(mod$ui, c(id = "test", mod$ui_args))
 
-    testthat::expect_s3_class(ui, "shiny.tag.list")
+    expect_s3_class(ui, "shiny.tag.list")
   })
 })
 

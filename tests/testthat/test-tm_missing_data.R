@@ -32,7 +32,7 @@ testthat::describe("tm_missing_data module creation", {
     mod <- tm_missing_data()
     ui <- do.call(mod$ui, c(id = "test", mod$ui_args))
 
-    testthat::expect_s3_class(ui, "shiny.tag.list")
+    expect_s3_class(ui, "shiny.tag.list")
   })
 
   it("creates a teal_module object with pre_output", {

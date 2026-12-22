@@ -853,9 +853,9 @@ testthat::describe("tm_g_bivariate module server behavior", {
           "free_x_scales" = FALSE,
           "free_y_scales" = FALSE
         )
-        testthat::expect_s4_class(validated_q(), "teal_data")
-        testthat::expect_s4_class(output_q(), "teal_data")
-        testthat::expect_s3_class(plot_r(), "ggplot")
+        expect_s4_class(validated_q(), "teal_data")
+        expect_s4_class(output_q(), "teal_data")
+        expect_s3_class(plot_r(), "ggplot")
       }
     )
   })
