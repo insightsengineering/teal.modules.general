@@ -369,6 +369,57 @@ testthat::describe("tm_g_response module server behavior", {
       }
     )
   })
+
+  it("excludes unselected strata from ANL, plots, legends, and summary table without creating NA level", {
+    mod <- tm_g_distribution(
+      dist_var = teal.transform::data_extract_spec(
+        dataname = "iris",
+        select = teal.transform::select_spec(
+          choices = teal.transform::variable_choices("iris", c("Petal.Length", "Sepal.Length")),
+          selected = "Petal.Length"
+        )
+      ),
+      strata_var = teal.transform::data_extract_spec(
+        dataname = "iris",
+        filter = teal.transform::filter_spec(
+          vars = teal.transform::choices_selected(
+            teal.transform::variable_choices("iris", "Species"),
+            selected = NULL
+          ),
+          multiple = TRUE
+        )
+      )
+    )
+    shiny::testServer(
+      mod$server,
+      args = c(mod$server_args, list(id = "test", data = reactive(data))),
+      expr = {
+        set_shared_inputs(session)
+        session$flushReact()
+        res_unselected <- session$returned()
+        testthat::expect_equal(nrow(res_unselected[["ANL"]]), nrow(iris))
+
+        session$setInputs(
+          "strata_i-dataset_iris_singleextract-filter1-col" = "Species",
+          "strata_i-dataset_iris_singleextract-filter1-vals" = c("setosa", "versicolor")
+        )
+        session$flushReact()
+        res_hist <- session$returned()
+        testthat::expect_equal(nrow(res_hist[["ANL"]]), 100)
+        testthat::expect_false("NA" %in% levels(res_hist[["ANL"]]$Species))
+        testthat::expect_false(anyNA(res_hist[["ANL"]]$Species))
+        testthat::expect_equal(as.character(res_hist[["summary_table_data"]]$Species), c("setosa", "versicolor"))
+        hist_labels <- ggplot2::ggplot_build(res_hist[["histogram_plot"]])$plot$scales$get_scales("colour")$get_labels()
+        testthat::expect_equal(hist_labels, c("setosa", "versicolor"))
+
+        session$setInputs("tabs" = "QQplot", "qq_line" = TRUE)
+        session$flushReact()
+        res_qq <- session$returned()
+        qq_labels <- ggplot2::ggplot_build(res_qq[["qq_plot"]])$plot$scales$get_scales("colour")$get_labels()
+        testthat::expect_equal(qq_labels, c("setosa", "versicolor"))
+      }
+    )
+  })
 })
 
 testthat::describe("tm_g_distribution module ui behavior returns a htmltools tag or taglist", {

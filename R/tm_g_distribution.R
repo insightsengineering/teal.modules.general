@@ -531,9 +531,25 @@ srv_g_distribution.default <- function(id,
     iv_dist$add_rule("dist_param2", rule_dist_2)
     iv_dist$enable()
 
+    reactive_selector_list <- reactive({
+      selectors <- selector_list()
+      is_active <- function(x) {
+        sel <- x()
+        length(sel$select) > 0 &&
+          all(vapply(sel$filters, function(f) length(f$selected) > 0, logical(1)))
+      }
+      keep <- vapply(
+        names(selectors),
+        function(nm) nm == "dist_i" || is_active(selectors[[nm]]),
+        logical(1)
+      )
+      selectors[keep]
+    })
+
     anl_merged_input <- teal.transform::merge_expression_srv(
-      selector_list = selector_list,
-      datasets = data
+      selector_list = reactive_selector_list,
+      datasets = data,
+      merge_function = "dplyr::inner_join"
     )
 
     qenv <- reactive(
@@ -669,40 +685,38 @@ srv_g_distribution.default <- function(id,
 
       qenv <- obj
 
-      if (length(g_var) > 0) {
+      format_strata_var <- function(qenv, anl, var_name, label) {
+        if (length(var_name) == 0) {
+          return(qenv)
+        }
         validate(
           need(
-            inherits(ANL[[g_var]], c("integer", "factor", "character")),
-            "Group by variable must be `factor`, `character`, or `integer`"
+            inherits(anl[[var_name]], c("integer", "factor", "character")),
+            paste(label, "variable must be `factor`, `character`, or `integer`")
           )
         )
-        qenv <- teal.code::eval_code(qenv, "library(forcats)")
-        qenv <- teal.code::eval_code(
-          qenv,
-          substitute(
-            expr = ANL[[g_var]] <- forcats::fct_na_value_to_level(as.factor(ANL[[g_var]]), "NA"),
-            env = list(g_var = g_var)
+        if (anyNA(anl[[var_name]])) {
+          qenv <- teal.code::eval_code(qenv, "library(forcats)")
+          teal.code::eval_code(
+            qenv,
+            substitute(
+              expr = ANL[[var_name]] <- forcats::fct_na_value_to_level(as.factor(ANL[[var_name]]), "NA"),
+              env = list(var_name = var_name)
+            )
           )
-        )
+        } else {
+          teal.code::eval_code(
+            qenv,
+            substitute(
+              expr = ANL[[var_name]] <- as.factor(ANL[[var_name]]),
+              env = list(var_name = var_name)
+            )
+          )
+        }
       }
 
-      if (length(s_var) > 0) {
-        validate(
-          need(
-            inherits(ANL[[s_var]], c("integer", "factor", "character")),
-            "Stratify by variable must be `factor`, `character`, or `integer`"
-          )
-        )
-
-        qenv <- teal.code::eval_code(qenv, "library(forcats)")
-        qenv <- teal.code::eval_code(
-          qenv,
-          substitute(
-            expr = ANL[[s_var]] <- forcats::fct_na_value_to_level(as.factor(ANL[[s_var]]), "NA"),
-            env = list(s_var = s_var)
-          )
-        )
-      }
+      qenv <- format_strata_var(qenv, ANL, g_var, "Group by")
+      qenv <- format_strata_var(qenv, ANL, s_var, "Stratify by")
 
       validate(need(is.numeric(ANL[[dist_var]]), "Please select a numeric variable."))
       teal::validate_has_data(ANL, 1, complete = TRUE)
